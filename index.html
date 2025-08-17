@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Боловсролын Портал - Суралцагчдын Туслах</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        .chat-message { animation: slideIn 0.3s ease-out; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .typing-indicator { animation: pulse 1.5s infinite; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                        <span class="text-2xl">📚</span>
+                    </div>
+                    <h1 class="text-2xl font-bold">Боловсролын Портал</h1>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#homework" class="hover:text-blue-200 transition-colors">Гэрийн даалгавар</a>
+                    <a href="#lessons" class="hover:text-blue-200 transition-colors">Хичээлүүд</a>
+                    <a href="#materials" class="hover:text-blue-200 transition-colors">Материалууд</a>
+                    <a href="#chat" class="hover:text-blue-200 transition-colors">Чат бот</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-8">
+        <!-- Welcome Section -->
+        <section class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">Суралцагчдын Туслах Систем</h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">Гэрийн даалгавар шалгуулах, хичээл илгээх, материал татаж авах болон асуулт асуух боломжтой нэгдсэн платформ</p>
+        </section>
+
+        <!-- Features Grid -->
+        <section class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            <!-- Homework Check -->
+            <div class="bg-white rounded-xl p-6 shadow-lg card-hover cursor-pointer" onclick="showHomeworkSection()">
+                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                    <span class="text-2xl">✅</span>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">Гэрийн даалгавар шалгах</h3>
+                <p class="text-gray-600">Даалгавараа илгээж автомат шалгуулаарай</p>
+            </div>
+
+            <!-- Submit Lessons -->
+            <div class="bg-white rounded-xl p-6 shadow-lg card-hover cursor-pointer" onclick="showLessonsSection()">
+                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                    <span class="text-2xl">📤</span>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">Хичээл илгээх</h3>
+                <p class="text-gray-600">Хичээлийн материалаа илгээж хуваалцаарай</p>
+            </div>
+
+            <!-- Download Materials -->
+            <div class="bg-white rounded-xl p-6 shadow-lg card-hover cursor-pointer" onclick="showMaterialsSection()">
+                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                    <span class="text-2xl">📥</span>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">Хичээлийн файлууд татаж авах</h3>
+                <p class="text-gray-600">Хичээлийн материалуудыг үзэж, татаж авах</p>
+            </div>
+
+            <!-- Chat Bot -->
+            <div class="bg-white rounded-xl p-6 shadow-lg card-hover cursor-pointer" onclick="showChatSection()">
+                <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4">
+                    <span class="text-2xl">🤖</span>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">Чат бот</h3>
+                <p class="text-gray-600">Асуулт асууж хариулт авах</p>
+            </div>
+        </section>
+
+        <!-- Dynamic Content Sections -->
+        <div id="content-area" class="bg-white rounded-xl shadow-lg p-8">
+            <div id="welcome-content">
+                <div class="text-center">
+                    <span class="text-6xl mb-4 block">🎓</span>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Тавтай морилно уу!</h3>
+                    <p class="text-gray-600">Дээрх функцуудын аль нэгийг сонгож эхлээрэй</p>
+                </div>
+            </div>
+
+            <!-- Homework Section -->
+            <div id="homework-section" class="hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800">📝 Гэрийн даалгавар шалгах</h3>
+                    <div class="flex space-x-2">
+                        <button onclick="showHomeworkSubmit()" id="submit-tab" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                            Шинэ даалгавар
+                        </button>
+                        <button onclick="showHomeworkHistory()" id="history-tab" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">
+                            Түүх харах
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Submit New Homework -->
+                <div id="homework-submit" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Хичээлийн нэр</label>
+                        <select id="homework-subject" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" onchange="handleSubjectChange()">
+                            <option value="">Хичээл сонгоно уу</option>
+                            <optgroup label="📚 Үндсэн хичээлүүд">
+                                <option value="Математик">Математик</option>
+                                <option value="Физик">Физик</option>
+                                <option value="Хими">Хими</option>
+                                <option value="Биологи">Биологи</option>
+                                <option value="Монгол хэл">Монгол хэл</option>
+                                <option value="Англи хэл">Англи хэл</option>
+                                <option value="Түүх">Түүх</option>
+                                <option value="Газарзүй">Газарзүй</option>
+                            </optgroup>
+                            <optgroup label="💻 Мэдээллийн технологи">
+                                <option value="Программчлал">Программчлал</option>
+                                <option value="Мэдээллийн систем">Мэдээллийн систем</option>
+                                <option value="Веб дизайн">Веб дизайн</option>
+                                <option value="Өгөгдлийн сан">Өгөгдлийн сан</option>
+                            </optgroup>
+                            <optgroup label="🎨 Урлаг, спорт">
+                                <option value="Дүрслэх урлаг">Дүрслэх урлаг</option>
+                                <option value="Хөгжим">Хөгжим</option>
+                                <option value="Биеийн тамир">Биеийн тамир</option>
+                                <option value="Бүжиг">Бүжиг</option>
+                            </optgroup>
+                            <optgroup label="🏢 Бизнес, эдийн засаг">
+                                <option value="Эдийн засаг">Эдийн засаг</option>
+                                <option value="Бизнесийн удирдлага">Бизнесийн удирдлага</option>
+                                <option value="Маркетинг">Маркетинг</option>
+                                <option value="Санхүү">Санхүү</option>
+                            </optgroup>
+                            <optgroup label="⚖️ Нийгмийн ухаан">
+                                <option value="Хууль зүй">Хууль зүй</option>
+                                <option value="Психологи">Психологи</option>
+                                <option value="Социологи">Социологи</option>
+                                <option value="Философи">Философи</option>
+                            </optgroup>
+                            <optgroup label="🔬 Шинжлэх ухаан">
+                                <option value="Астрономи">Астрономи</option>
+                                <option value="Геологи">Геологи</option>
+                                <option value="Экологи">Экологи</option>
+                                <option value="Инженерчлэл">Инженерчлэл</option>
+                            </optgroup>
+                            <optgroup label="🌍 Хэл, соёл">
+                                <option value="Орос хэл">Орос хэл</option>
+                                <option value="Хятад хэл">Хятад хэл</option>
+                                <option value="Япон хэл">Япон хэл</option>
+                                <option value="Герман хэл">Герман хэл</option>
+                                <option value="Франц хэл">Франц хэл</option>
+                                <option value="Соёл судлал">Соёл судлал</option>
+                            </optgroup>
+                            <option value="custom">🆕 Бусад хичээл (өөрөө бичих)</option>
+                        </select>
+                        
+                        <!-- Custom subject input -->
+                        <div id="custom-subject-input" class="hidden mt-3">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Хичээлийн нэрийг бичнэ үү</label>
+                            <input type="text" id="custom-subject-name" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Жишээ: Робот техник, Гэрэл зураг, Хоол хийх урлаг г.м">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Даалгаврын гарчиг</label>
+                        <input type="text" id="homework-title" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Жишээ: Квадрат тэгшитгэлийн бодлого">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Даалгаврын файл</label>
+                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-blue-400 transition-colors cursor-pointer" onclick="document.getElementById('homework-file').click()">
+                            <input type="file" id="homework-file" class="hidden" accept=".pdf,.doc,.docx,.txt">
+                            <span class="text-3xl block mb-2">📎</span>
+                            <p class="text-gray-600">Файл сонгох эсвэл энд чирж оруулах</p>
+                        </div>
+                    </div>
+                    <button onclick="checkHomework()" class="w-full bg-blue-600 text-white py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                        Даалгавар шалгах
+                    </button>
+                    <div id="homework-result" class="hidden bg-green-50 border border-green-200 rounded-lg p-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-green-600">✅</span>
+                            <span class="font-medium text-green-800">Шалгалт дууслаа!</span>
+                        </div>
+                        <p class="text-green-700 mt-2">Таны даалгавар амжилттай шалгагдлаа. Дүн: 85/100</p>
+                    </div>
+                </div>
+
+                <!-- Homework History -->
+                <div id="homework-history" class="hidden">
+                    <div class="mb-4 flex justify-between items-center">
+                        <div class="flex space-x-4">
+                            <select id="subject-filter-homework" class="p-2 border border-gray-300 rounded-lg" onchange="filterHomeworkHistory()">
+                                <option value="all">Бүх хичээл</option>
+                                <optgroup label="📚 Үндсэн хичээлүүд">
+                                    <option value="math">Математик</option>
+                                    <option value="physics">Физик</option>
+                                    <option value="chemistry">Хими</option>
+                                    <option value="biology">Биологи</option>
+                                    <option value="mongolian">Монгол хэл</option>
+                                    <option value="english">Англи хэл</option>
+                                    <option value="history">Түүх</option>
+                                    <option value="geography">Газарзүй</option>
+                                </optgroup>
+                                <optgroup label="💻 Мэдээллийн технологи">
+                                    <option value="programming">Программчлал</option>
+                                    <option value="web-design">Веб дизайн</option>
+                                    <option value="database">Өгөгдлийн сан</option>
+                                </optgroup>
+                                <optgroup label="🎨 Урлаг, спорт">
+                                    <option value="art">Дүрслэх урлаг</option>
+                                    <option value="music">Хөгжим</option>
+                                    <option value="sports">Биеийн тамир</option>
+                                </optgroup>
+                                <optgroup label="🏢 Бизнес">
+                                    <option value="economics">Эдийн засаг</option>
+                                    <option value="business">Бизнес</option>
+                                </optgroup>
+                                <optgroup label="🌍 Бусад хэл">
+                                    <option value="russian">Орос хэл</option>
+                                    <option value="chinese">Хятад хэл</option>
+                                    <option value="japanese">Япон хэл</option>
+                                </optgroup>
+                            </select>
+                            <select id="grade-filter" class="p-2 border border-gray-300 rounded-lg" onchange="filterHomeworkHistory()">
+                                <option value="all">Бүх оноо</option>
+                                <option value="excellent">Маш сайн (90-100)</option>
+                                <option value="good">Сайн (80-89)</option>
+                                <option value="average">Дунд (70-79)</option>
+                                <option value="poor">Муу (60-69)</option>
+                            </select>
+                        </div>
+                        <div class="text-sm text-gray-600">
+                            Нийт: <span id="total-assignments">8</span> даалгавар
+                        </div>
+                    </div>
+
+                    <!-- Statistics Cards -->
+                    <div class="grid grid-cols-2 md:grid-cols-6 gap-4 mb-6">
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 text-center">
+                            <div class="text-2xl font-bold text-blue-600">12</div>
+                            <div class="text-sm text-blue-700">Нийт даалгавар</div>
+                        </div>
+                        <div class="bg-green-50 border border-green-200 rounded-lg p-4 text-center">
+                            <div class="text-2xl font-bold text-green-600">8</div>
+                            <div class="text-sm text-green-700">Шалгасан</div>
+                        </div>
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 text-center">
+                            <div class="text-2xl font-bold text-yellow-600">3</div>
+                            <div class="text-sm text-yellow-700">Хүлээгдэж буй</div>
+                        </div>
+                        <div class="bg-red-50 border border-red-200 rounded-lg p-4 text-center">
+                            <div class="text-2xl font-bold text-red-600">1</div>
+                            <div class="text-sm text-red-700">Засвар шаардлагатай</div>
+                        </div>
+                        <div class="bg-purple-50 border border-purple-200 rounded-lg p-4 text-center">
+                            <div class="text-2xl font-bold text-purple-600">87.5</div>
+                            <div class="text-sm text-purple-700">Дундаж оноо</div>
+                        </div>
+                        <div class="bg-orange-50 border border-orange-200 rounded-lg p-4 text-center">
+                            <div class="text-2xl font-bold text-orange-600">95</div>
+                            <div class="text-sm text-orange-700">Хамгийн өндөр</div>
+                        </div>
+                    </div>
+
+                    <!-- Homework History List -->
+                    <div class="space-y-4" id="homework-history-list">
+                        <!-- Math Assignment 1 -->
+                        <div class="homework-item border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-subject="math" data-grade="excellent" data-status="graded">
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Математик</span>
+                                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">95/100</span>
+                                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">✅ Шалгасан</span>
+                                        <span class="text-xs text-gray-500">2024-01-15</span>
+                                    </div>
+                                    <h4 class="font-semibold text-gray-800">Квадрат тэгшитгэлийн бодлого</h4>
+                                    <p class="text-sm text-gray-600 mt-1">📎 Файл: math_homework_1.pdf • 
+                                        <button onclick="viewFile('math_homework_1.pdf')" class="text-blue-600 hover:text-blue-800">👁️ Үзэх</button>
+                                    </p>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="toggleHomeworkDetails('hw1')" class="text-blue-600 hover:text-blue-800 text-sm">
+                                        📋 Дэлгэрэнгүй
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="hw1-details" class="hidden bg-gray-50 rounded p-3 mt-3">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <h5 class="font-medium text-gray-700 mb-2">📊 Үнэлгээний задаргаа:</h5>
+                                        <ul class="text-sm space-y-1">
+                                            <li class="flex justify-between"><span>Арга зүй:</span> <span class="text-green-600">20/20</span></li>
+                                            <li class="flex justify-between"><span>Тооцоолол:</span> <span class="text-green-600">25/25</span></li>
+                                            <li class="flex justify-between"><span>Хариулт:</span> <span class="text-green-600">25/25</span></li>
+                                            <li class="flex justify-between"><span>Бичих арга:</span> <span class="text-yellow-600">20/25</span></li>
+                                            <li class="flex justify-between"><span>Цаг хугацаа:</span> <span class="text-green-600">5/5</span></li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-medium text-gray-700 mb-2">💬 Багшийн тэмдэглэл:</h5>
+                                        <p class="text-sm text-gray-600 bg-white p-2 rounded border">
+                                            "Маш сайн ажил! Бүх бодлогыг зөв шийдсэн. Зөвхөн бичих арга талаар анхаарах хэрэгтэй. Дараагийн удаа алхам бүрийг илүү тодорхой бичээрэй."
+                                        </p>
+                                        <div class="mt-2 text-xs text-gray-500">
+                                            Багш: Б.Батбаяр • Шалгасан: 2024-01-16
+                                        </div>
+                                        <div class="mt-3 pt-3 border-t border-gray-200">
+                                            <h6 class="font-medium text-gray-700 mb-2">💬 Санал хүсэлт:</h6>
+                                            <textarea class="w-full p-2 border border-gray-300 rounded text-sm" rows="2" placeholder="Багшийн санал хүсэлт бичих...">Дараагийн удаа илүү олон жишээ бодож дадлага хийхийг зөвлөж байна.</textarea>
+                                            <button onclick="saveFeedback('hw1')" class="mt-2 px-3 py-1 bg-blue-600 text-white text-xs rounded hover:bg-blue-700">
+                                                Хадгалах
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Physics Assignment -->
+                        <div class="homework-item border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-subject="physics" data-grade="good">
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <span class="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded-full">Физик</span>
+                                        <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full">82/100</span>
+                                        <span class="text-xs text-gray-500">2024-01-12</span>
+                                    </div>
+                                    <h4 class="font-semibold text-gray-800">Ньютоны хуулиудын хэрэглээ</h4>
+                                    <p class="text-sm text-gray-600 mt-1">Файл: physics_newton_laws.docx</p>
+                                </div>
+                                <button onclick="toggleHomeworkDetails('hw2')" class="text-blue-600 hover:text-blue-800 text-sm">
+                                    📋 Дэлгэрэнгүй
+                                </button>
+                            </div>
+                            <div id="hw2-details" class="hidden bg-gray-50 rounded p-3 mt-3">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <h5 class="font-medium text-gray-700 mb-2">📊 Үнэлгээний задаргаа:</h5>
+                                        <ul class="text-sm space-y-1">
+                                            <li class="flex justify-between"><span>Онолын мэдлэг:</span> <span class="text-green-600">18/20</span></li>
+                                            <li class="flex justify-between"><span>Бодлого шийдэх:</span> <span class="text-yellow-600">20/25</span></li>
+                                            <li class="flex justify-between"><span>Зураг схем:</span> <span class="text-green-600">20/20</span></li>
+                                            <li class="flex justify-between"><span>Дүгнэлт:</span> <span class="text-yellow-600">15/20</span></li>
+                                            <li class="flex justify-between"><span>Хэлбэр:</span> <span class="text-green-600">9/10</span></li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-medium text-gray-700 mb-2">💬 Багшийн тэмдэглэл:</h5>
+                                        <p class="text-sm text-gray-600 bg-white p-2 rounded border">
+                                            "Сайн ажил. Онолын хэсэг сайн мэддэг. Гэхдээ 3-р бодлогод алдаа гарсан. Хүчний чиглэлийг анхаарч үзээрэй. Дүгнэлт хэсгийг илүү дэлгэрэнгүй бичих хэрэгтэй."
+                                        </p>
+                                        <div class="mt-2 text-xs text-gray-500">
+                                            Багш: Д.Энхбаяр • Шалгасан: 2024-01-13
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chemistry Assignment -->
+                        <div class="homework-item border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-subject="chemistry" data-grade="excellent">
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Хими</span>
+                                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">91/100</span>
+                                        <span class="text-xs text-gray-500">2024-01-10</span>
+                                    </div>
+                                    <h4 class="font-semibold text-gray-800">Химийн урвалын тэнцвэр</h4>
+                                    <p class="text-sm text-gray-600 mt-1">Файл: chemistry_equilibrium.pdf</p>
+                                </div>
+                                <button onclick="toggleHomeworkDetails('hw3')" class="text-blue-600 hover:text-blue-800 text-sm">
+                                    📋 Дэлгэрэнгүй
+                                </button>
+                            </div>
+                            <div id="hw3-details" class="hidden bg-gray-50 rounded p-3 mt-3">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <h5 class="font-medium text-gray-700 mb-2">📊 Үнэлгээний задаргаа:</h5>
+                                        <ul class="text-sm space-y-1">
+                                            <li class="flex justify-between"><span>Урвалын тэгшитгэл:</span> <span class="text-green-600">25/25</span></li>
+                                            <li class="flex justify-between"><span>Тооцоолол:</span> <span class="text-green-600">23/25</span></li>
+                                            <li class="flex justify-between"><span>Тайлбар:</span> <span class="text-green-600">20/20</span></li>
+                                            <li class="flex justify-between"><span>Лабораторийн ажил:</span> <span class="text-green-600">18/20</span></li>
+                                            <li class="flex justify-between"><span>Дүгнэлт:</span> <span class="text-green-600">5/10</span></li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-medium text-gray-700 mb-2">💬 Багшийн тэмдэглэл:</h5>
+                                        <p class="text-sm text-gray-600 bg-white p-2 rounded border">
+                                            "Маш сайн ажил! Урвалын механизмыг сайн ойлгосон байна. Тооцоололд жижиг алдаа байсан ч ерөнхийдөө зөв. Лабораторийн ажлын тайлангийн хэсэг сайн бичсэн."
+                                        </p>
+                                        <div class="mt-2 text-xs text-gray-500">
+                                            Багш: С.Оюунчимэг • Шалгасан: 2024-01-11
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- English Assignment -->
+                        <div class="homework-item border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-subject="english" data-grade="average">
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <span class="px-2 py-1 bg-red-100 text-red-800 text-xs rounded-full">Англи хэл</span>
+                                        <span class="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded-full">75/100</span>
+                                        <span class="text-xs text-gray-500">2024-01-08</span>
+                                    </div>
+                                    <h4 class="font-semibold text-gray-800">Essay Writing - My Future Career</h4>
+                                    <p class="text-sm text-gray-600 mt-1">Файл: english_essay_career.docx</p>
+                                </div>
+                                <button onclick="toggleHomeworkDetails('hw4')" class="text-blue-600 hover:text-blue-800 text-sm">
+                                    📋 Дэлгэрэнгүй
+                                </button>
+                            </div>
+                            <div id="hw4-details" class="hidden bg-gray-50 rounded p-3 mt-3">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <h5 class="font-medium text-gray-700 mb-2">📊 Үнэлгээний задаргаа:</h5>
+                                        <ul class="text-sm space-y-1">
+                                            <li class="flex justify-between"><span>Grammar:</span> <span class="text-yellow-600">15/20</span></li>
+                                            <li class="flex justify-between"><span>Vocabulary:</span> <span class="text-green-600">18/20</span></li>
+                                            <li class="flex justify-between"><span>Content:</span> <span class="text-green-600">20/25</span></li>
+                                            <li class="flex justify-between"><span>Organization:</span> <span class="text-yellow-600">12/20</span></li>
+                                            <li class="flex justify-between"><span>Creativity:</span> <span class="text-green-600">10/15</span></li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-medium text-gray-700 mb-2">💬 Багшийн тэмдэглэл:</h5>
+                                        <p class="text-sm text-gray-600 bg-white p-2 rounded border">
+                                            "Good ideas and vocabulary usage! However, pay attention to grammar - especially verb tenses and article usage. The essay structure needs improvement. Try to use more connecting words between paragraphs."
+                                        </p>
+                                        <div class="mt-2 text-xs text-gray-500">
+                                            Багш: J.Smith • Шалгасан: 2024-01-09
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Programming Assignment -->
+                        <div class="homework-item border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-subject="programming" data-grade="excellent">
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <span class="px-2 py-1 bg-indigo-100 text-indigo-800 text-xs rounded-full">Программчлал</span>
+                                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">88/100</span>
+                                        <span class="text-xs text-gray-500">2024-01-05</span>
+                                    </div>
+                                    <h4 class="font-semibold text-gray-800">Python дээр Calculator програм</h4>
+                                    <p class="text-sm text-gray-600 mt-1">Файл: calculator_app.py</p>
+                                </div>
+                                <button onclick="toggleHomeworkDetails('hw5')" class="text-blue-600 hover:text-blue-800 text-sm">
+                                    📋 Дэлгэрэнгүй
+                                </button>
+                            </div>
+                            <div id="hw5-details" class="hidden bg-gray-50 rounded p-3 mt-3">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <h5 class="font-medium text-gray-700 mb-2">📊 Үнэлгээний задаргаа:</h5>
+                                        <ul class="text-sm space-y-1">
+                                            <li class="flex justify-between"><span>Код бичих:</span> <span class="text-green-600">22/25</span></li>
+                                            <li class="flex justify-between"><span>Функц ашиглах:</span> <span class="text-green-600">20/20</span></li>
+                                            <li class="flex justify-between"><span>Error handling:</span> <span class="text-yellow-600">15/20</span></li>
+                                            <li class="flex justify-between"><span>UI дизайн:</span> <span class="text-green-600">18/20</span></li>
+                                            <li class="flex justify-between"><span>Тест хийх:</span> <span class="text-green-600">13/15</span></li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-medium text-gray-700 mb-2">💬 Багшийн тэмдэглэл:</h5>
+                                        <p class="text-sm text-gray-600 bg-white p-2 rounded border">
+                                            "Сайн програм бичсэн! Функцүүд зөв ашигласан, UI ч гоё болсон. Гэхдээ алдаа барих хэсэгт анхаарах хэрэгтэй. Try-except блок ашиглаж сайжруулаарай."
+                                        </p>
+                                        <div class="mt-2 text-xs text-gray-500">
+                                            Багш: Б.Төмөрбаатар • Шалгасан: 2024-01-06
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Art Assignment -->
+                        <div class="homework-item border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-subject="art" data-grade="excellent">
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <span class="px-2 py-1 bg-pink-100 text-pink-800 text-xs rounded-full">Дүрслэх урлаг</span>
+                                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">93/100</span>
+                                        <span class="text-xs text-gray-500">2024-01-03</span>
+                                    </div>
+                                    <h4 class="font-semibold text-gray-800">Байгалийн дүрслэл - Акварель</h4>
+                                    <p class="text-sm text-gray-600 mt-1">Файл: landscape_painting.jpg</p>
+                                </div>
+                                <button onclick="toggleHomeworkDetails('hw6')" class="text-blue-600 hover:text-blue-800 text-sm">
+                                    📋 Дэлгэрэнгүй
+                                </button>
+                            </div>
+                            <div id="hw6-details" class="hidden bg-gray-50 rounded p-3 mt-3">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <h5 class="font-medium text-gray-700 mb-2">📊 Үнэлгээний задаргаа:</h5>
+                                        <ul class="text-sm space-y-1">
+                                            <li class="flex justify-between"><span>Композици:</span> <span class="text-green-600">25/25</span></li>
+                                            <li class="flex justify-between"><span>Өнгөний хослол:</span> <span class="text-green-600">23/25</span></li>
+                                            <li class="flex justify-between"><span>Техник ашиглалт:</span> <span class="text-green-600">22/25</span></li>
+                                            <li class="flex justify-between"><span>Бүтээлч байдал:</span> <span class="text-green-600">23/25</span></li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-medium text-gray-700 mb-2">💬 Багшийн тэмдэглэл:</h5>
+                                        <p class="text-sm text-gray-600 bg-white p-2 rounded border">
+                                            "Гайхалтай ажил! Акварелийн техникийг маш сайн эзэмшсэн байна. Өнгөний дулаан, хүйтэн тэнцвэр сайн. Дараагийн удаа дэлгэрэнгүй детайлд анхаараарай."
+                                        </p>
+                                        <div class="mt-2 text-xs text-gray-500">
+                                            Багш: Д.Оюунцэцэг • Шалгасан: 2024-01-04
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Business Assignment -->
+                        <div class="homework-item border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-subject="business" data-grade="good">
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <span class="px-2 py-1 bg-emerald-100 text-emerald-800 text-xs rounded-full">Бизнесийн удирдлага</span>
+                                        <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full">84/100</span>
+                                        <span class="text-xs text-gray-500">2024-01-01</span>
+                                    </div>
+                                    <h4 class="font-semibold text-gray-800">Бизнес төлөвлөгөө - Кофе шоп</h4>
+                                    <p class="text-sm text-gray-600 mt-1">Файл: coffee_shop_business_plan.pdf</p>
+                                </div>
+                                <button onclick="toggleHomeworkDetails('hw7')" class="text-blue-600 hover:text-blue-800 text-sm">
+                                    📋 Дэлгэрэнгүй
+                                </button>
+                            </div>
+                            <div id="hw7-details" class="hidden bg-gray-50 rounded p-3 mt-3">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <h5 class="font-medium text-gray-700 mb-2">📊 Үнэлгээний задаргаа:</h5>
+                                        <ul class="text-sm space-y-1">
+                                            <li class="flex justify-between"><span>Зах зээлийн судалгаа:</span> <span class="text-green-600">20/25</span></li>
+                                            <li class="flex justify-between"><span>Санхүүгийн төлөвлөгөө:</span> <span class="text-yellow-600">18/25</span></li>
+                                            <li class="flex justify-between"><span>Маркетингийн стратеги:</span> <span class="text-green-600">22/25</span></li>
+                                            <li class="flex justify-between"><span>Эрсдэлийн үнэлгээ:</span> <span class="text-yellow-600">16/20</span></li>
+                                            <li class="flex justify-between"><span>Танилцуулга:</span> <span class="text-green-600">8/10</span></li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-medium text-gray-700 mb-2">💬 Багшийн тэмдэглэл:</h5>
+                                        <p class="text-sm text-gray-600 bg-white p-2 rounded border">
+                                            "Сайн бодолтой төлөвлөгөө! Зах зээлийн судалгаа сайн хийсэн. Гэхдээ санхүүгийн тооцоололд алдаа байна. Cash flow-г илүү нарийвчлан тооцоолоорой."
+                                        </p>
+                                        <div class="mt-2 text-xs text-gray-500">
+                                            Багш: Г.Болдбаатар • Шалгасан: 2024-01-02
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Japanese Language Assignment -->
+                        <div class="homework-item border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-subject="japanese" data-grade="average" data-status="graded">
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <span class="px-2 py-1 bg-red-100 text-red-800 text-xs rounded-full">Япон хэл</span>
+                                        <span class="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded-full">78/100</span>
+                                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">✅ Шалгасан</span>
+                                        <span class="text-xs text-gray-500">2023-12-28</span>
+                                    </div>
+                                    <h4 class="font-semibold text-gray-800">Хирагана, Катакана бичих дасгал</h4>
+                                    <p class="text-sm text-gray-600 mt-1">📎 Файл: hiragana_katakana_practice.pdf • 
+                                        <button onclick="viewFile('hiragana_katakana_practice.pdf')" class="text-blue-600 hover:text-blue-800">👁️ Үзэх</button>
+                                    </p>
+                                </div>
+                                <button onclick="toggleHomeworkDetails('hw8')" class="text-blue-600 hover:text-blue-800 text-sm">
+                                    📋 Дэлгэрэнгүй
+                                </button>
+                            </div>
+                            <div id="hw8-details" class="hidden bg-gray-50 rounded p-3 mt-3">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <h5 class="font-medium text-gray-700 mb-2">📊 Үнэлгээний задаргаа:</h5>
+                                        <ul class="text-sm space-y-1">
+                                            <li class="flex justify-between"><span>Хирагана бичих:</span> <span class="text-green-600">20/25</span></li>
+                                            <li class="flex justify-between"><span>Катакана бичих:</span> <span class="text-yellow-600">18/25</span></li>
+                                            <li class="flex justify-between"><span>Дуудлага:</span> <span class="text-yellow-600">15/20</span></li>
+                                            <li class="flex justify-between"><span>Үг орчуулах:</span> <span class="text-yellow-600">16/20</span></li>
+                                            <li class="flex justify-between"><span>Цаг хугацаа:</span> <span class="text-green-600">9/10</span></li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-medium text-gray-700 mb-2">💬 Багшийн тэмдэглэл:</h5>
+                                        <p class="text-sm text-gray-600 bg-white p-2 rounded border">
+                                            "頑張りました！(Ganbarimasita!) Хирагана сайн бичиж сурсан байна. Катаканад илүү анхаарах хэрэгтэй. Өдөр бүр 15 минут бичих дасгал хийвэл сайжирна."
+                                        </p>
+                                        <div class="mt-2 text-xs text-gray-500">
+                                            Багш: Танака сэнсэй • Шалгасан: 2023-12-29
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pending Assignment 1 -->
+                        <div class="homework-item border border-yellow-200 rounded-lg p-4 hover:shadow-md transition-shadow bg-yellow-50" data-subject="physics" data-grade="pending" data-status="pending">
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <span class="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded-full">Физик</span>
+                                        <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full">⏳ Хүлээгдэж буй</span>
+                                        <span class="text-xs text-gray-500">2024-01-18</span>
+                                    </div>
+                                    <h4 class="font-semibold text-gray-800">Цахилгааны хэлхээний бодлого</h4>
+                                    <p class="text-sm text-gray-600 mt-1">📎 Файл: electric_circuit_problems.pdf • 
+                                        <button onclick="viewFile('electric_circuit_problems.pdf')" class="text-blue-600 hover:text-blue-800">👁️ Үзэх</button>
+                                    </p>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="gradeAssignment('hw9')" class="px-3 py-1 bg-green-600 text-white text-xs rounded hover:bg-green-700">
+                                        📝 Шалгах
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pending Assignment 2 -->
+                        <div class="homework-item border border-yellow-200 rounded-lg p-4 hover:shadow-md transition-shadow bg-yellow-50" data-subject="chemistry" data-grade="pending" data-status="pending">
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Хими</span>
+                                        <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full">⏳ Хүлээгдэж буй</span>
+                                        <span class="text-xs text-gray-500">2024-01-17</span>
+                                    </div>
+                                    <h4 class="font-semibold text-gray-800">Органик химийн урвал</h4>
+                                    <p class="text-sm text-gray-600 mt-1">📎 Файл: organic_chemistry_reactions.docx • 
+                                        <button onclick="viewFile('organic_chemistry_reactions.docx')" class="text-blue-600 hover:text-blue-800">👁️ Үзэх</button>
+                                    </p>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="gradeAssignment('hw10')" class="px-3 py-1 bg-green-600 text-white text-xs rounded hover:bg-green-700">
+                                        📝 Шалгах
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Needs Revision Assignment -->
+                        <div class="homework-item border border-red-200 rounded-lg p-4 hover:shadow-md transition-shadow bg-red-50" data-subject="english" data-grade="revision" data-status="revision">
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <span class="px-2 py-1 bg-red-100 text-red-800 text-xs rounded-full">Англи хэл</span>
+                                        <span class="px-2 py-1 bg-red-100 text-red-800 text-xs rounded-full">🔄 Засвар шаардлагатай</span>
+                                        <span class="text-xs text-gray-500">2024-01-16</span>
+                                    </div>
+                                    <h4 class="font-semibold text-gray-800">Creative Writing - Short Story</h4>
+                                    <p class="text-sm text-gray-600 mt-1">📎 Файл: creative_writing_story.docx • 
+                                        <button onclick="viewFile('creative_writing_story.docx')" class="text-blue-600 hover:text-blue-800">👁️ Үзэх</button>
+                                    </p>
+                                    <div class="mt-2 p-2 bg-red-100 rounded text-xs text-red-700">
+                                        <strong>Засвар шаардлагатай:</strong> Grammar алдаа засах, илүү дэлгэрэнгүй character development хийх шаардлагатай.
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="toggleHomeworkDetails('hw11')" class="text-blue-600 hover:text-blue-800 text-sm">
+                                        📋 Дэлгэрэнгүй
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="hw11-details" class="hidden bg-gray-50 rounded p-3 mt-3">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <h5 class="font-medium text-gray-700 mb-2">📊 Анхны үнэлгээ:</h5>
+                                        <ul class="text-sm space-y-1">
+                                            <li class="flex justify-between"><span>Grammar:</span> <span class="text-red-600">8/20</span></li>
+                                            <li class="flex justify-between"><span>Vocabulary:</span> <span class="text-yellow-600">15/20</span></li>
+                                            <li class="flex justify-between"><span>Creativity:</span> <span class="text-green-600">18/25</span></li>
+                                            <li class="flex justify-between"><span>Structure:</span> <span class="text-red-600">10/20</span></li>
+                                            <li class="flex justify-between"><span>Character Dev:</span> <span class="text-red-600">8/15</span></li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-medium text-gray-700 mb-2">💬 Засвар заавар:</h5>
+                                        <p class="text-sm text-gray-600 bg-white p-2 rounded border">
+                                            "Good creative ideas! However, please focus on: 1) Grammar - check verb tenses and subject-verb agreement, 2) Character development - add more details about characters' backgrounds and motivations, 3) Story structure - improve the flow between paragraphs."
+                                        </p>
+                                        <div class="mt-3">
+                                            <h6 class="font-medium text-gray-700 mb-2">💬 Шинэ санал хүсэлт:</h6>
+                                            <textarea class="w-full p-2 border border-gray-300 rounded text-sm" rows="2" placeholder="Засварласан даалгаварт санал хүсэлт бичих..."></textarea>
+                                            <button onclick="saveFeedback('hw11')" class="mt-2 px-3 py-1 bg-blue-600 text-white text-xs rounded hover:bg-blue-700">
+                                                Хадгалах
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- More assignments would continue here... -->
+                        <div class="text-center py-4">
+                            <button class="text-blue-600 hover:text-blue-800 text-sm">
+                                📄 Илүү ихийг үзэх (бусад даалгаврууд)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lessons Section -->
+            <div id="lessons-section" class="hidden">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">📤 Хичээл илгээх</h3>
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Хичээлийн гарчиг</label>
+                        <input type="text" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Хичээлийн нэрийг оруулна уу">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Тайлбар</label>
+                        <textarea class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent h-32" placeholder="Хичээлийн тухай товч тайлбар"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Хичээлийн файл</label>
+                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-green-400 transition-colors cursor-pointer" onclick="document.getElementById('lesson-file').click()">
+                            <input type="file" id="lesson-file" class="hidden" accept=".pdf,.ppt,.pptx,.doc,.docx">
+                            <span class="text-3xl block mb-2">📁</span>
+                            <p class="text-gray-600">Хичээлийн файл сонгох</p>
+                        </div>
+                    </div>
+                    <button onclick="submitLesson()" class="w-full bg-green-600 text-white py-3 px-6 rounded-lg hover:bg-green-700 transition-colors font-medium">
+                        Хичээл илгээх
+                    </button>
+                    <div id="lesson-result" class="hidden bg-green-50 border border-green-200 rounded-lg p-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-green-600">✅</span>
+                            <span class="font-medium text-green-800">Амжилттай илгээгдлээ!</span>
+                        </div>
+                        <p class="text-green-700 mt-2">Таны хичээл амжилттай хадгалагдлаа.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Materials Section -->
+            <div id="materials-section" class="hidden">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">📥 Хичээлийн файлууд татаж авах</h3>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Хичээлийн төрөл сонгох</label>
+                    <select id="subject-filter" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" onchange="filterMaterials()">
+                        <option value="all">Бүх хичээл</option>
+                        <option value="math">Математик</option>
+                        <option value="physics">Физик</option>
+                        <option value="chemistry">Хими</option>
+                        <option value="biology">Биологи</option>
+                        <option value="mongolian">Монгол хэл</option>
+                        <option value="english">Англи хэл</option>
+                        <option value="history">Түүх</option>
+                        <option value="geography">Газарзүй</option>
+                    </select>
+                </div>
+                <div id="materials-grid" class="grid md:grid-cols-1 lg:grid-cols-2 gap-4">
+                    <!-- Math Materials -->
+                    <div class="material-item border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-subject="math">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-2xl">📊</span>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Математикийн томъёонууд</h4>
+                                    <p class="text-sm text-gray-600">PDF • 2.5 MB • 45 хуудас</p>
+                                </div>
+                            </div>
+                            <button onclick="togglePreview('math-formulas')" class="text-blue-600 hover:text-blue-800 text-sm">
+                                👁️ Үзэх
+                            </button>
+                        </div>
+                        <div id="math-formulas-preview" class="hidden bg-gray-50 rounded p-3 mb-3 text-sm">
+                            <p class="font-medium mb-2">Агуулга:</p>
+                            <ul class="text-gray-700 space-y-1">
+                                <li>• Квадрат тэгшитгэлийн томъёо</li>
+                                <li>• Логарифмын шинж чанар</li>
+                                <li>• Тригонометрийн функцүүд</li>
+                                <li>• Дериватив, интегралын дүрэм</li>
+                                <li>• Геометрийн томъёонууд</li>
+                            </ul>
+                        </div>
+                        <button onclick="downloadFile('math-formulas.pdf')" class="w-full bg-purple-600 text-white py-2 px-4 rounded-lg hover:bg-purple-700 transition-colors text-sm">
+                            📥 Татаж авах
+                        </button>
+                    </div>
+
+                    <!-- Chemistry Materials -->
+                    <div class="material-item border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-subject="chemistry">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-2xl">🧪</span>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Химийн үндсүүд</h4>
+                                    <p class="text-sm text-gray-600">PDF • 1.8 MB • 32 хуудас</p>
+                                </div>
+                            </div>
+                            <button onclick="togglePreview('chemistry-basics')" class="text-blue-600 hover:text-blue-800 text-sm">
+                                👁️ Үзэх
+                            </button>
+                        </div>
+                        <div id="chemistry-basics-preview" class="hidden bg-gray-50 rounded p-3 mb-3 text-sm">
+                            <p class="font-medium mb-2">Агуулга:</p>
+                            <ul class="text-gray-700 space-y-1">
+                                <li>• Атомын бүтэц</li>
+                                <li>• Периодын систем</li>
+                                <li>• Химийн холбоо</li>
+                                <li>• Урвалын төрлүүд</li>
+                                <li>• Молийн тооцоолол</li>
+                            </ul>
+                        </div>
+                        <button onclick="downloadFile('chemistry-basics.pdf')" class="w-full bg-purple-600 text-white py-2 px-4 rounded-lg hover:bg-purple-700 transition-colors text-sm">
+                            📥 Татаж авах
+                        </button>
+                    </div>
+
+                    <!-- Physics Materials -->
+                    <div class="material-item border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-subject="physics">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-2xl">⚡</span>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Физикийн хуулиуд</h4>
+                                    <p class="text-sm text-gray-600">PDF • 3.2 MB • 58 хуудас</p>
+                                </div>
+                            </div>
+                            <button onclick="togglePreview('physics-laws')" class="text-blue-600 hover:text-blue-800 text-sm">
+                                👁️ Үзэх
+                            </button>
+                        </div>
+                        <div id="physics-laws-preview" class="hidden bg-gray-50 rounded p-3 mb-3 text-sm">
+                            <p class="font-medium mb-2">Агуулга:</p>
+                            <ul class="text-gray-700 space-y-1">
+                                <li>• Ньютоны хуулиууд</li>
+                                <li>• Энергийн хадгалалт</li>
+                                <li>• Цахилгааны хуулиууд</li>
+                                <li>• Долгионы шинж чанар</li>
+                                <li>• Термодинамикийн үндэс</li>
+                            </ul>
+                        </div>
+                        <button onclick="downloadFile('physics-laws.pdf')" class="w-full bg-purple-600 text-white py-2 px-4 rounded-lg hover:bg-purple-700 transition-colors text-sm">
+                            📥 Татаж авах
+                        </button>
+                    </div>
+
+                    <!-- Geography Materials -->
+                    <div class="material-item border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-subject="geography">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-2xl">🌍</span>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Газарзүйн лекц</h4>
+                                    <p class="text-sm text-gray-600">PPT • 5.2 MB • 28 слайд</p>
+                                </div>
+                            </div>
+                            <button onclick="togglePreview('geography-lecture')" class="text-blue-600 hover:text-blue-800 text-sm">
+                                👁️ Үзэх
+                            </button>
+                        </div>
+                        <div id="geography-lecture-preview" class="hidden bg-gray-50 rounded p-3 mb-3 text-sm">
+                            <p class="font-medium mb-2">Агуулга:</p>
+                            <ul class="text-gray-700 space-y-1">
+                                <li>• Дэлхийн уур амьсгал</li>
+                                <li>• Газрын хөрс</li>
+                                <li>• Усны нөөц</li>
+                                <li>• Хүн амын байршил</li>
+                                <li>• Эдийн засгийн газарзүй</li>
+                            </ul>
+                        </div>
+                        <button onclick="downloadFile('geography-lecture.ppt')" class="w-full bg-purple-600 text-white py-2 px-4 rounded-lg hover:bg-purple-700 transition-colors text-sm">
+                            📥 Татаж авах
+                        </button>
+                    </div>
+
+                    <!-- Mongolian Language Materials -->
+                    <div class="material-item border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-subject="mongolian">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-2xl">📖</span>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Монгол хэлний дүрэм</h4>
+                                    <p class="text-sm text-gray-600">PDF • 3.1 MB • 67 хуудас</p>
+                                </div>
+                            </div>
+                            <button onclick="togglePreview('mongolian-grammar')" class="text-blue-600 hover:text-blue-800 text-sm">
+                                👁️ Үзэх
+                            </button>
+                        </div>
+                        <div id="mongolian-grammar-preview" class="hidden bg-gray-50 rounded p-3 mb-3 text-sm">
+                            <p class="font-medium mb-2">Агуулга:</p>
+                            <ul class="text-gray-700 space-y-1">
+                                <li>• Үгийн айс, нөхцөл</li>
+                                <li>• Өгүүлбэрийн гишүүд</li>
+                                <li>• Дүрмийн алдаа засах</li>
+                                <li>• Зохиолын арга барил</li>
+                                <li>• Уран зохиолын онцлог</li>
+                            </ul>
+                        </div>
+                        <button onclick="downloadFile('mongolian-grammar.pdf')" class="w-full bg-purple-600 text-white py-2 px-4 rounded-lg hover:bg-purple-700 transition-colors text-sm">
+                            📥 Татаж авах
+                        </button>
+                    </div>
+
+                    <!-- Biology Materials -->
+                    <div class="material-item border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-subject="biology">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-2xl">🧬</span>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Биологийн үндэс</h4>
+                                    <p class="text-sm text-gray-600">PDF • 4.1 MB • 72 хуудас</p>
+                                </div>
+                            </div>
+                            <button onclick="togglePreview('biology-basics')" class="text-blue-600 hover:text-blue-800 text-sm">
+                                👁️ Үзэх
+                            </button>
+                        </div>
+                        <div id="biology-basics-preview" class="hidden bg-gray-50 rounded p-3 mb-3 text-sm">
+                            <p class="font-medium mb-2">Агуулга:</p>
+                            <ul class="text-gray-700 space-y-1">
+                                <li>• Эсийн бүтэц</li>
+                                <li>• Генетикийн үндэс</li>
+                                <li>• Хувьслын онол</li>
+                                <li>• Экологийн систем</li>
+                                <li>• Хүний биологи</li>
+                            </ul>
+                        </div>
+                        <button onclick="downloadFile('biology-basics.pdf')" class="w-full bg-purple-600 text-white py-2 px-4 rounded-lg hover:bg-purple-700 transition-colors text-sm">
+                            📥 Татаж авах
+                        </button>
+                    </div>
+
+                    <!-- English Materials -->
+                    <div class="material-item border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-subject="english">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-2xl">🇺🇸</span>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">English Grammar Guide</h4>
+                                    <p class="text-sm text-gray-600">PDF • 2.8 MB • 54 хуудас</p>
+                                </div>
+                            </div>
+                            <button onclick="togglePreview('english-grammar')" class="text-blue-600 hover:text-blue-800 text-sm">
+                                👁️ Үзэх
+                            </button>
+                        </div>
+                        <div id="english-grammar-preview" class="hidden bg-gray-50 rounded p-3 mb-3 text-sm">
+                            <p class="font-medium mb-2">Агуулга:</p>
+                            <ul class="text-gray-700 space-y-1">
+                                <li>• Tenses (Present, Past, Future)</li>
+                                <li>• Modal Verbs</li>
+                                <li>• Conditional Sentences</li>
+                                <li>• Passive Voice</li>
+                                <li>• Common Phrases</li>
+                            </ul>
+                        </div>
+                        <button onclick="downloadFile('english-grammar.pdf')" class="w-full bg-purple-600 text-white py-2 px-4 rounded-lg hover:bg-purple-700 transition-colors text-sm">
+                            📥 Татаж авах
+                        </button>
+                    </div>
+
+                    <!-- History Materials -->
+                    <div class="material-item border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-subject="history">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-2xl">🏛️</span>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Монголын түүх</h4>
+                                    <p class="text-sm text-gray-600">PDF • 6.3 MB • 89 хуудас</p>
+                                </div>
+                            </div>
+                            <button onclick="togglePreview('mongolian-history')" class="text-blue-600 hover:text-blue-800 text-sm">
+                                👁️ Үзэх
+                            </button>
+                        </div>
+                        <div id="mongolian-history-preview" class="hidden bg-gray-50 rounded p-3 mb-3 text-sm">
+                            <p class="font-medium mb-2">Агуулга:</p>
+                            <ul class="text-gray-700 space-y-1">
+                                <li>• Хуучин чулуун зэвсгийн үе</li>
+                                <li>• Хүннү, Сяньби улсууд</li>
+                                <li>• Монголын эзэнт гүрэн</li>
+                                <li>• Манжийн эрх мэдэл</li>
+                                <li>• Орчин үеийн Монгол</li>
+                            </ul>
+                        </div>
+                        <button onclick="downloadFile('mongolian-history.pdf')" class="w-full bg-purple-600 text-white py-2 px-4 rounded-lg hover:bg-purple-700 transition-colors text-sm">
+                            📥 Татаж авах
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Section -->
+            <div id="chat-section" class="hidden">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">🤖 Боловсролын чат бот</h3>
+                <div class="border border-gray-200 rounded-lg h-96 flex flex-col">
+                    <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                                <span class="text-sm">🤖</span>
+                            </div>
+                            <div class="bg-blue-50 rounded-lg p-3 max-w-md">
+                                <p class="text-sm text-gray-800">🎓 Сайн байна уу! Би танд дараах чиглэлээр тусалж чадна:<br><br>
+                                📚 <strong>Ерөнхий боловсрол:</strong> Математик, Физик, Хими, Биологи, Түүх, Газарзүй<br><br>
+                                💻 <strong>Мэдээллийн технологи:</strong><br>
+                                • Программчлал (Python, Java, JavaScript, C++)<br>
+                                • Техник хангамж (CPU, GPU, RAM, SSD)<br>
+                                • Программ хангамж (OS, антивирус, офис)<br>
+                                • Нэмэлт төхөөрөмж (монитор, гар, хулгана)<br>
+                                • Хиймэл оюун ухаан (AI, ML, Deep Learning)<br>
+                                • Сүлжээ технологи (WiFi, Ethernet, VPN)<br><br>
+                                💡 <strong>Жишээ асуултууд:</strong><br>
+                                • "RTX 4090 график карт юу вэ?"<br>
+                                • "ChatGPT хэрхэн ажилладаг вэ?"<br>
+                                • "SSD болон HDD-ийн ялгаа юу вэ?"</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border-t border-gray-200 p-4">
+                        <div class="flex space-x-2">
+                            <input type="text" id="chat-input" class="flex-1 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" placeholder="Асуултаа энд бичнэ үү..." onkeypress="handleChatKeyPress(event)">
+                            <button onclick="sendMessage()" class="bg-orange-600 text-white px-6 py-3 rounded-lg hover:bg-orange-700 transition-colors">
+                                Илгээх
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2024 Боловсролын Портал. Бүх эрх хуулиар хамгаалагдсан.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functions
+        function showHomeworkSection() {
+            hideAllSections();
+            document.getElementById('homework-section').classList.remove('hidden');
+        }
+
+        function showLessonsSection() {
+            hideAllSections();
+            document.getElementById('lessons-section').classList.remove('hidden');
+        }
+
+        function showMaterialsSection() {
+            hideAllSections();
+            document.getElementById('materials-section').classList.remove('hidden');
+        }
+
+        function showChatSection() {
+            hideAllSections();
+            document.getElementById('chat-section').classList.remove('hidden');
+        }
+
+        function hideAllSections() {
+            document.getElementById('welcome-content').classList.add('hidden');
+            document.getElementById('homework-section').classList.add('hidden');
+            document.getElementById('lessons-section').classList.add('hidden');
+            document.getElementById('materials-section').classList.add('hidden');
+            document.getElementById('chat-section').classList.add('hidden');
+        }
+
+        // Homework functions
+        function showHomeworkSubmit() {
+            document.getElementById('homework-submit').classList.remove('hidden');
+            document.getElementById('homework-history').classList.add('hidden');
+            
+            // Update tab styles
+            document.getElementById('submit-tab').className = 'px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors';
+            document.getElementById('history-tab').className = 'px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors';
+        }
+
+        function showHomeworkHistory() {
+            document.getElementById('homework-submit').classList.add('hidden');
+            document.getElementById('homework-history').classList.remove('hidden');
+            
+            // Update tab styles
+            document.getElementById('submit-tab').className = 'px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors';
+            document.getElementById('history-tab').className = 'px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors';
+        }
+
+        // Handle subject selection change
+        function handleSubjectChange() {
+            const subjectSelect = document.getElementById('homework-subject');
+            const customInput = document.getElementById('custom-subject-input');
+            
+            if (subjectSelect.value === 'custom') {
+                customInput.classList.remove('hidden');
+                document.getElementById('custom-subject-name').focus();
+            } else {
+                customInput.classList.add('hidden');
+                document.getElementById('custom-subject-name').value = '';
+            }
+        }
+
+        function checkHomework() {
+            const fileInput = document.getElementById('homework-file');
+            const title = document.getElementById('homework-title').value;
+            const subjectSelect = document.getElementById('homework-subject');
+            const customSubjectInput = document.getElementById('custom-subject-name');
+            
+            let subject = subjectSelect.value;
+            
+            // Check if custom subject is selected
+            if (subject === 'custom') {
+                if (!customSubjectInput.value.trim()) {
+                    alert('Хичээлийн нэрийг бичнэ үү!');
+                    customSubjectInput.focus();
+                    return;
+                }
+                subject = customSubjectInput.value.trim();
+            }
+            
+            if (!subject || subject === '') {
+                alert('Хичээл сонгоно уу!');
+                return;
+            }
+            
+            if (!title.trim()) {
+                alert('Даалгаврын гарчиг оруулна уу!');
+                return;
+            }
+            
+            if (!fileInput.files.length) {
+                alert('Эхлээд файл сонгоно уу!');
+                return;
+            }
+            
+            // Simulate checking process
+            const resultDiv = document.getElementById('homework-result');
+            resultDiv.innerHTML = `
+                <div class="flex items-center space-x-2">
+                    <span class="text-blue-600">⏳</span>
+                    <span class="font-medium text-blue-800">Шалгаж байна...</span>
+                </div>
+                <p class="text-blue-700 mt-2">Таны даалгаврыг шалгаж байна. Түр хүлээнэ үү...</p>
+            `;
+            resultDiv.classList.remove('hidden');
+            
+            setTimeout(() => {
+                const randomScore = Math.floor(Math.random() * 30) + 70; // 70-100 оноо
+                resultDiv.innerHTML = `
+                    <div class="flex items-center space-x-2">
+                        <span class="text-green-600">✅</span>
+                        <span class="font-medium text-green-800">Шалгалт дууслаа!</span>
+                    </div>
+                    <p class="text-green-700 mt-2">Таны "${title}" даалгавар амжилттай шалгагдлаа.</p>
+                    <div class="mt-3 p-3 bg-white rounded border">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-medium">Дүн:</span>
+                            <span class="text-xl font-bold text-green-600">${randomScore}/100</span>
+                        </div>
+                        <div class="text-sm text-gray-600">
+                            <p><strong>Хичээл:</strong> ${subject}</p>
+                            <p><strong>Огноо:</strong> ${new Date().toLocaleDateString('mn-MN')}</p>
+                            <p><strong>Файл:</strong> ${fileInput.files[0].name}</p>
+                        </div>
+                    </div>
+                    <button onclick="addToHistory('${title}', '${subject}', ${randomScore}, '${fileInput.files[0].name}')" class="mt-3 w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">
+                        Түүхэнд хадгалах
+                    </button>
+                `;
+            }, 3000);
+        }
+
+        function addToHistory(title, subject, score, filename) {
+            alert(`"${title}" даалгавар түүхэнд хадгалагдлаа! Түүх харах цэсээс үзэж болно.`);
+            
+            // Clear form
+            document.getElementById('homework-title').value = '';
+            document.getElementById('homework-file').value = '';
+            document.getElementById('homework-result').classList.add('hidden');
+            
+            // Reset file upload area
+            const uploadArea = document.querySelector('#homework-submit .border-dashed');
+            uploadArea.innerHTML = `
+                <span class="text-3xl block mb-2">📎</span>
+                <p class="text-gray-600">Файл сонгох эсвэл энд чирж оруулах</p>
+            `;
+        }
+
+        function toggleHomeworkDetails(homeworkId) {
+            const details = document.getElementById(homeworkId + '-details');
+            const button = event.target;
+            
+            if (details.classList.contains('hidden')) {
+                details.classList.remove('hidden');
+                button.textContent = '🔼 Нуух';
+            } else {
+                details.classList.add('hidden');
+                button.textContent = '📋 Дэлгэрэнгүй';
+            }
+        }
+
+        function filterHomeworkHistory() {
+            const subjectFilter = document.getElementById('subject-filter-homework').value;
+            const gradeFilter = document.getElementById('grade-filter').value;
+            const homeworkItems = document.querySelectorAll('.homework-item');
+            
+            let visibleCount = 0;
+            
+            homeworkItems.forEach(item => {
+                const itemSubject = item.dataset.subject;
+                const itemGrade = item.dataset.grade;
+                
+                let showItem = true;
+                
+                // Filter by subject
+                if (subjectFilter !== 'all' && itemSubject !== subjectFilter) {
+                    showItem = false;
+                }
+                
+                // Filter by grade
+                if (gradeFilter !== 'all' && itemGrade !== gradeFilter) {
+                    showItem = false;
+                }
+                
+                if (showItem) {
+                    item.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            
+            // Update total count
+            document.getElementById('total-assignments').textContent = visibleCount;
+        }
+
+        // Lesson submission
+        function submitLesson() {
+            const title = document.querySelector('#lessons-section input').value;
+            const fileInput = document.getElementById('lesson-file');
+            
+            if (!title.trim()) {
+                alert('Хичээлийн гарчиг оруулна уу!');
+                return;
+            }
+            
+            if (!fileInput.files.length) {
+                alert('Хичээлийн файл сонгоно уу!');
+                return;
+            }
+            
+            setTimeout(() => {
+                document.getElementById('lesson-result').classList.remove('hidden');
+            }, 1500);
+        }
+
+        // Materials filtering function
+        function filterMaterials() {
+            const selectedSubject = document.getElementById('subject-filter').value;
+            const materialItems = document.querySelectorAll('.material-item');
+            
+            materialItems.forEach(item => {
+                if (selectedSubject === 'all' || item.dataset.subject === selectedSubject) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Toggle preview function
+        function togglePreview(materialId) {
+            const preview = document.getElementById(materialId + '-preview');
+            const button = event.target;
+            
+            if (preview.classList.contains('hidden')) {
+                preview.classList.remove('hidden');
+                button.textContent = '🔼 Нуух';
+            } else {
+                preview.classList.add('hidden');
+                button.textContent = '👁️ Үзэх';
+            }
+        }
+
+        // Real file content for each material
+        const fileContents = {
+            'math-formulas.pdf': generateMathFormulas(),
+            'chemistry-basics.pdf': generateChemistryBasics(),
+            'physics-laws.pdf': generatePhysicsLaws(),
+            'geography-lecture.ppt': generateGeographyLecture(),
+            'mongolian-grammar.pdf': generateMongolianGrammar(),
+            'biology-basics.pdf': generateBiologyBasics(),
+            'english-grammar.pdf': generateEnglishGrammar(),
+            'mongolian-history.pdf': generateMongolianHistory()
+        };
+
+        // Generate actual file content functions
+        function generateMathFormulas() {
+            return `МАТЕМАТИКИЙН ТОМЪЁОНУУД
+
+1. КВАДРАТ ТЭГШИТГЭЛ
+   ax² + bx + c = 0
+   Шийдэх томъёо: x = (-b ± √(b²-4ac)) / 2a
+   Дискриминант: D = b² - 4ac
+
+2. ЛОГАРИФМЫН ШИНЖ ЧАНАР
+   log_a(xy) = log_a(x) + log_a(y)
+   log_a(x/y) = log_a(x) - log_a(y)
+   log_a(x^n) = n·log_a(x)
+
+3. ТРИГОНОМЕТРИЙН ФУНКЦҮҮД
+   sin²x + cos²x = 1
+   tan(x) = sin(x)/cos(x)
+   sin(2x) = 2sin(x)cos(x)
+   cos(2x) = cos²x - sin²x
+
+4. ДЕРИВАТИВ
+   (x^n)' = n·x^(n-1)
+   (sin x)' = cos x
+   (cos x)' = -sin x
+   (e^x)' = e^x
+   (ln x)' = 1/x
+
+5. ИНТЕГРАЛ
+   ∫x^n dx = x^(n+1)/(n+1) + C
+   ∫sin x dx = -cos x + C
+   ∫cos x dx = sin x + C
+   ∫e^x dx = e^x + C
+
+6. ГЕОМЕТРИЙН ТОМЪЁОНУУД
+   Тойргийн талбай: S = πr²
+   Тойргийн урт: C = 2πr
+   Шарын эзлэхүүн: V = (4/3)πr³
+   Цилиндрийн эзлэхүүн: V = πr²h`;
+        }
+
+        function generateChemistryBasics() {
+            return `ХИМИЙН ҮНДСҮҮД
+
+1. АТОМЫН БҮТЭЦ
+   - Цөм: протон (+), нейтрон (0)
+   - Электрон бүрхүүл: электрон (-)
+   - Атомын дугаар = протоны тоо
+   - Массын тоо = протон + нейтрон
+
+2. ПЕРИОДЫН СИСТЕМ
+   - 18 багана (бүлэг)
+   - 7 мөр (период)
+   - Металл, металл бус, хагас металл
+
+3. ХИМИЙН ХОЛБОО
+   а) Ионы холбоо: Na⁺Cl⁻
+   б) Ковалент холбоо: H₂O, CO₂
+   в) Металлын холбоо: Fe, Cu
+
+4. УРВАЛЫН ТӨРЛҮҮД
+   - Нэгдэх: A + B → AB
+   - Задрах: AB → A + B
+   - Орлуулах: A + BC → AC + B
+   - Хос орлуулах: AB + CD → AD + CB
+
+5. МОЛИЙН ТООЦООЛОЛ
+   - 1 моль = 6.022×10²³ бөөмс
+   - n = m/M (моль = масс/молийн масс)
+   - V = n×22.4 л (стандарт нөхцөлд)
+
+6. ХҮЧИЛ-СУУРЬ
+   - pH = -log[H⁺]
+   - pH < 7: хүчил
+   - pH = 7: саармаг
+   - pH > 7: суурь`;
+        }
+
+        function generatePhysicsLaws() {
+            return `ФИЗИКИЙН ХУУЛИУД
+
+1. НЬЮТОНЫ ХУУЛИУД
+   I хууль: Инерцийн хууль
+   Биет хүчний нөлөөнд байхгүй бол тогтмол хурдтай хөдөлнө
+
+   II хууль: F = ma
+   Хүч = масс × хурдатгал
+
+   III хууль: Үйлдэл ба эсрэг үйлдэл
+   F₁ = -F₂
+
+2. ЭНЕРГИЙН ХАДГАЛАЛТ
+   Кинетик энерги: Eₖ = ½mv²
+   Потенциал энерги: Eₚ = mgh
+   Нийт энерги: E = Eₖ + Eₚ = тогтмол
+
+3. ЦАХИЛГААНЫ ХУУЛИУД
+   Омын хууль: V = IR
+   Чадал: P = VI = I²R = V²/R
+   Кулоны хууль: F = k(q₁q₂)/r²
+
+4. ДОЛГИОНЫ ШИНЖ ЧАНАР
+   Хурд: v = fλ
+   Давтамж: f = 1/T
+   Энерги: E = hf
+
+5. ТЕРМОДИНАМИК
+   I хууль: ΔU = Q - W
+   II хууль: Энтропи нэмэгддэг
+   Идеал хийн хууль: PV = nRT
+
+6. ХАРЬЦАНГУЙ ОНОЛ
+   E = mc²
+   Цагийн тэлэлт
+   Уртын агшилт`;
+        }
+
+        function generateGeographyLecture() {
+            return `ГАЗАРЗҮЙН ЛЕКЦ
+
+1. ДЭЛХИЙН УУР АМЬСГАЛ
+   - Халуун орны бүс (экватор)
+   - Дунд зэргийн бүс
+   - Хүйтэн орны бүс (туйл)
+   - Монсон, пассат салхи
+
+2. ГАЗРЫН ХӨРС
+   - Хөрс үүсэх процесс
+   - Хөрсний төрлүүд
+   - Хөрсний үржил шим
+   - Элэгдэл, хамгаалалт
+
+3. УСНЫ НӨӨЦ
+   - Далай, тэнгис (97%)
+   - Цэвэр ус (3%)
+   - Мөсөн бүрхүүл
+   - Гүний ус, гадаргын ус
+
+4. ХҮН АМЫН БАЙРШИЛ
+   - Хүн амын нягтрал
+   - Хотжилт
+   - Шилжилт хөдөлгөөн
+   - Хүн амын өсөлт
+
+5. ЭДИЙН ЗАСГИЙН ГАЗАРЗҮЙ
+   - Хөдөө аж ахуй
+   - Үйлдвэрлэл
+   - Үйлчилгээ
+   - Тээвэр, харилцаа
+
+6. БАЙГАЛЬ ОРЧИН
+   - Экосистем
+   - Биологийн олон янз байдал
+   - Уур амьсгалын өөрчлөлт
+   - Тогтвортой хөгжил`;
+        }
+
+        function generateMongolianGrammar() {
+            return `МОНГОЛ ХЭЛНИЙ ДҮРЭМ
+
+1. ҮГИЙН АЙС
+   - Нэр үг: хүн, гэр, морь
+   - Төлөөний үг: би, чи, тэр
+   - Тэмдэг нэр: сайн, муу, том
+   - Үйл үг: явах, ирэх, хийх
+
+2. ӨГҮҮЛБЭРИЙН ГИШҮҮД
+   - Өгүүлэгдэхүүн: хэн? юу?
+   - Өгүүлэмж: юу хийх?
+   - Тодотгол: ямар? хэр?
+   - Нөхцөл: хаана? хэзээ?
+
+3. ДҮРМИЙН АЛДАА ЗАСАХ
+   - Үсгийн дүрэм
+   - Зохицуулах дүрэм
+   - Таслалын дүрэм
+   - Үг хооронд зай
+
+4. ЗОХИОЛЫН АРГА БАРИЛ
+   - Сэдэв тодорхойлох
+   - Төлөвлөгөө гаргах
+   - Өгүүлэл бичих
+   - Засвар хийх
+
+5. УРАН ЗОХИОЛЫН ОНЦЛОГ
+   - Яруу найраг
+   - Зохиол
+   - Жүжиг
+   - Ардын аман зохиол
+
+6. ХЭЛНИЙ СОЁЛ
+   - Албан ёсны хэл
+   - Ёс суртахууны хэл
+   - Нийтлэг хэрэглээний хэл
+   - Орчин үеийн хэлний өөрчлөлт`;
+        }
+
+        function generateBiologyBasics() {
+            return `БИОЛОГИЙН ҮНДЭС
+
+1. ЭСИЙН БҮТЭЦ
+   - Эсийн мембран
+   - Цөм (ДНХ агуулсан)
+   - Цитоплазм
+   - Органелл: митохондри, рибосом
+
+2. ГЕНЕТИКИЙН ҮНДЭС
+   - ДНХ: генетик мэдээлэл
+   - РНХ: уураг синтез
+   - Хромосом: генийн багц
+   - Удамшил: эцэг эхээс хүүхдэд
+
+3. ХУВЬСЛЫН ОНОЛ
+   - Дарвины онол
+   - Байгалийн сонгол
+   - Мутаци, вариаци
+   - Зүйлийн үүсэл
+
+4. ЭКОЛОГИЙН СИСТЕМ
+   - Үйлдвэрлэгч: ургамал
+   - Хэрэглэгч: амьтан
+   - Задралч: бактери, мөөг
+   - Хүнсний сүлжээ
+
+5. ХҮНИЙ БИОЛОГИ
+   - Эд эс, эрхтэн систем
+   - Цусны эргэлт
+   - Амьсгал
+   - Нерв, дархлаа
+
+6. БИОТЕХНОЛОГИ
+   - Генийн инженерчлэл
+   - Эмийн үйлдвэрлэл
+   - Хүнсний аюулгүй байдал
+   - Байгаль орчны хамгаалалт`;
+        }
+
+        function generateEnglishGrammar() {
+            return `ENGLISH GRAMMAR GUIDE
+
+1. TENSES
+   Present Simple: I work
+   Present Continuous: I am working
+   Past Simple: I worked
+   Past Continuous: I was working
+   Future Simple: I will work
+   Present Perfect: I have worked
+
+2. MODAL VERBS
+   Can/Could: ability, possibility
+   May/Might: permission, possibility
+   Must/Have to: obligation
+   Should/Ought to: advice
+   Will/Would: future, requests
+
+3. CONDITIONAL SENTENCES
+   Zero: If + present, present
+   First: If + present, will + verb
+   Second: If + past, would + verb
+   Third: If + past perfect, would have + past participle
+
+4. PASSIVE VOICE
+   Present: am/is/are + past participle
+   Past: was/were + past participle
+   Future: will be + past participle
+   Perfect: have/has been + past participle
+
+5. COMMON PHRASES
+   - How are you?
+   - What's your name?
+   - Where are you from?
+   - Nice to meet you
+   - Thank you very much
+   - You're welcome
+
+6. VOCABULARY BUILDING
+   - Synonyms and antonyms
+   - Phrasal verbs
+   - Idioms and expressions
+   - Academic vocabulary
+   - Business English`;
+        }
+
+        function generateMongolianHistory() {
+            return `МОНГОЛЫН ТҮҮХ
+
+1. ХУУЧИН ЧУЛУУН ЗЭВСГИЙН ҮЕ
+   - Палеолит (800,000-10,000 жилийн өмнө)
+   - Неолит (10,000-4,000 жилийн өмнө)
+   - Анхны хүн суурьшил
+   - Ан агнуур, түүвэрлэлт
+
+2. ХҮННҮ, СЯНЬБИ УЛСУУД
+   - Хүннү (МЭӨ 209 - МЭ 93)
+   - Сяньби (МЭ 93-234)
+   - Жужан (330-555)
+   - Түрэг хаганат (552-744)
+
+3. МОНГОЛЫН ЭЗЭНТ ГҮРЭН
+   - Чингис хаан (1162-1227)
+   - Монголын нэгдэл (1206)
+   - Дэлхий дахины байлдан дагуулалт
+   - Хубилай хаан, Юань улс
+
+4. МАНЖИЙН ЭРХ МЭДЭЛ
+   - Цин улсын захиргаа (1691-1911)
+   - Халх, Өвөр Монголын хуваагдал
+   - Лам шашны нөлөө
+   - Эдийн засгийн хомсдол
+
+5. ОРЧИН ҮЕИЙН МОНГОЛ
+   - Тусгаар тогтнол (1911)
+   - Ардын хувьсгал (1921)
+   - Социалист хөгжил (1924-1990)
+   - Ардчилсан хувьсгал (1990)
+
+6. ӨНӨӨГИЙН МОНГОЛ УЛС
+   - Шинэ үндсэн хууль (1992)
+   - Зах зээлийн эдийн засаг
+   - Олон намын систем
+   - Олон улсын хамтын ажиллагаа`;
+        }
+
+        // File viewing function
+        function viewFile(filename) {
+            // Create modal for file viewing
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white rounded-lg p-6 max-w-4xl max-h-[90vh] overflow-auto">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold">📄 ${filename}</h3>
+                        <button onclick="this.closest('.fixed').remove()" class="text-gray-500 hover:text-gray-700 text-xl">✕</button>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded border min-h-[400px]">
+                        <div class="text-center text-gray-600 mb-4">
+                            <span class="text-4xl block mb-2">📄</span>
+                            <p>Файлын агуулга:</p>
+                        </div>
+                        <div class="bg-white p-4 rounded border text-sm font-mono whitespace-pre-wrap">
+${getFilePreview(filename)}
+                        </div>
+                    </div>
+                    <div class="mt-4 flex justify-end space-x-2">
+                        <button onclick="downloadFile('${filename}')" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+                            📥 Татаж авах
+                        </button>
+                        <button onclick="this.closest('.fixed').remove()" class="px-4 py-2 bg-gray-300 text-gray-700 rounded hover:bg-gray-400">
+                            Хаах
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // Get file preview content
+        function getFilePreview(filename) {
+            const previews = {
+                'math_homework_1.pdf': `МАТЕМАТИКИЙН ДААЛГАВАР - Квадрат тэгшитгэл
+
+Нэр: Б.Батмөнх
+Анги: 10А
+Огноо: 2024-01-15
+
+1-р бодлого: x² - 5x + 6 = 0 тэгшитгэлийг бод.
+
+Шийдэл:
+a = 1, b = -5, c = 6
+D = b² - 4ac = (-5)² - 4(1)(6) = 25 - 24 = 1
+
+x₁ = (5 + √1)/2 = 6/2 = 3
+x₂ = (5 - √1)/2 = 4/2 = 2
+
+Хариулт: x₁ = 3, x₂ = 2
+
+2-р бодлого: 2x² + 3x - 2 = 0
+
+Шийдэл:
+a = 2, b = 3, c = -2
+D = 3² - 4(2)(-2) = 9 + 16 = 25
+
+x₁ = (-3 + 5)/4 = 1/2
+x₂ = (-3 - 5)/4 = -2
+
+Хариулт: x₁ = 0.5, x₂ = -2`,
+
+                'electric_circuit_problems.pdf': `ФИЗИКИЙН ДААЛГАВАР - Цахилгааны хэлхээ
+
+Нэр: Д.Энхбаяр  
+Анги: 11Б
+Огноо: 2024-01-18
+
+1-р бодлого: 
+Хэлхээнд 12V хүчдэл, 4Ω эсэргүүцэл байна. 
+Гүйдлийн хүчийг ол.
+
+Шийдэл:
+Омын хуулиар: I = U/R
+I = 12V / 4Ω = 3A
+
+2-р бодлого:
+Цэнэглэгчийн багтаамж 100μF, хүчдэл 5V.
+Хуримтлагдсан энергийг ол.
+
+Шийдэл: 
+E = ½CU² = ½ × 100×10⁻⁶ × 5² = 1.25×10⁻³ J`,
+
+                'organic_chemistry_reactions.docx': `ХИМИЙН ДААЛГАВАР - Органик урвал
+
+Нэр: С.Сарантуяа
+Анги: 12А  
+Огноо: 2024-01-17
+
+1. Метаны галлах урвал:
+CH₄ + 2O₂ → CO₂ + 2H₂O
+
+2. Этилены полимержих урвал:
+nCH₂=CH₂ → (-CH₂-CH₂-)ₙ
+
+3. Этанолын исэлдэх урвал:
+C₂H₅OH + [O] → CH₃CHO + H₂O
+
+4. Бензолын нитрлэх урвал:
+C₆H₆ + HNO₃ → C₆H₅NO₂ + H₂O`,
+
+                'creative_writing_story.docx': `CREATIVE WRITING ASSIGNMENT - Short Story
+
+Name: B.Oyunaa
+Class: 10B
+Date: 2024-01-16
+
+Title: "The Magic Library"
+
+Once upon a time there was a girl named Sarah. She love reading books very much. One day she found a strange library in her neighborhood. 
+
+The library was very old and dusty. When she entered, she saw that books was floating in the air! She was very surprised and scared.
+
+An old librarian appeared and tell her that this library is magical. Every book can transport reader to different world. Sarah was excited and choose a book about dragons.
+
+Suddenly she found herself in a medieval castle with real dragons flying around. She had many adventures there and made friends with a young knight.
+
+When she returned to real world, she realized that only few minutes had passed. From that day, she visited the magical library every week and had wonderful adventures.
+
+The End.
+
+[Teacher's notes: Grammar errors throughout - verb tenses, subject-verb agreement. Story needs more character development and better structure.]`
+            };
+            
+            return previews[filename] || `Файлын агуулгыг үзэх боломжгүй байна.\n\nФайлын нэр: ${filename}\nТөрөл: ${filename.split('.').pop().toUpperCase()}\n\nЭнэ файлыг татаж авч үзнэ үү.`;
+        }
+
+        // Grade assignment function
+        function gradeAssignment(assignmentId) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white rounded-lg p-6 max-w-2xl w-full mx-4">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold">📝 Даалгавар шалгах</h3>
+                        <button onclick="this.closest('.fixed').remove()" class="text-gray-500 hover:text-gray-700 text-xl">✕</button>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Нийт оноо (100-с)</label>
+                            <input type="number" id="total-score" min="0" max="100" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="85">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Дэлгэрэнгүй үнэлгээ</label>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="text-xs text-gray-600">Агуулга (25 оноо)</label>
+                                    <input type="number" id="content-score" min="0" max="25" class="w-full p-2 border border-gray-300 rounded text-sm" placeholder="20">
+                                </div>
+                                <div>
+                                    <label class="text-xs text-gray-600">Арга зүй (25 оноо)</label>
+                                    <input type="number" id="method-score" min="0" max="25" class="w-full p-2 border border-gray-300 rounded text-sm" placeholder="22">
+                                </div>
+                                <div>
+                                    <label class="text-xs text-gray-600">Хэлбэр (25 оноо)</label>
+                                    <input type="number" id="format-score" min="0" max="25" class="w-full p-2 border border-gray-300 rounded text-sm" placeholder="20">
+                                </div>
+                                <div>
+                                    <label class="text-xs text-gray-600">Цаг хугацаа (25 оноо)</label>
+                                    <input type="number" id="time-score" min="0" max="25" class="w-full p-2 border border-gray-300 rounded text-sm" placeholder="23">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Багшийн тэмдэглэл</label>
+                            <textarea id="teacher-comment" class="w-full p-3 border border-gray-300 rounded-lg h-24" placeholder="Сайн ажил хийсэн. Дараагийн удаа..."></textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Санал хүсэлт</label>
+                            <textarea id="teacher-feedback" class="w-full p-3 border border-gray-300 rounded-lg h-20" placeholder="Илүү сайжруулах талаар санал хүсэлт..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 flex justify-end space-x-2">
+                        <button onclick="submitGrade('${assignmentId}')" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">
+                            ✅ Үнэлгээ хадгалах
+                        </button>
+                        <button onclick="this.closest('.fixed').remove()" class="px-4 py-2 bg-gray-300 text-gray-700 rounded hover:bg-gray-400">
+                            Цуцлах
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // Submit grade function
+        function submitGrade(assignmentId) {
+            const totalScore = document.getElementById('total-score').value;
+            const comment = document.getElementById('teacher-comment').value;
+            const feedback = document.getElementById('teacher-feedback').value;
+            
+            if (!totalScore) {
+                alert('Оноо оруулна уу!');
+                return;
+            }
+            
+            // Close modal
+            document.querySelector('.fixed').remove();
+            
+            // Show success message
+            alert(`Үнэлгээ амжилттай хадгалагдлаа!\nОноо: ${totalScore}/100\nТэмдэглэл хадгалагдлаа.`);
+            
+            // Update assignment status (in real app, this would update the database)
+            console.log(`Assignment ${assignmentId} graded: ${totalScore}/100`);
+        }
+
+        // Save feedback function
+        function saveFeedback(assignmentId) {
+            const feedbackText = event.target.previousElementSibling.value;
+            if (!feedbackText.trim()) {
+                alert('Санал хүсэлт бичнэ үү!');
+                return;
+            }
+            
+            alert('Санал хүсэлт амжилттай хадгалагдлаа!');
+            event.target.previousElementSibling.value = '';
+        }
+
+        // Enhanced download function with real file creation
+        function downloadFile(filename) {
+            try {
+                // Get file content
+                const content = fileContents[filename];
+                if (!content) {
+                    alert('❌ Файлын агуулга олдсонгүй!');
+                    return;
+                }
+
+                // Create blob based on file type
+                let blob;
+                const fileExtension = filename.split('.').pop().toLowerCase();
+                
+                if (fileExtension === 'pdf') {
+                    // Create a simple PDF-like text file
+                    const pdfContent = `%PDF-1.4
+1 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+
+2 0 obj
+<<
+/Type /Pages
+/Kids [3 0 R]
+/Count 1
+>>
+endobj
+
+3 0 obj
+<<
+/Type /Page
+/Parent 2 0 R
+/MediaBox [0 0 612 792]
+/Contents 4 0 R
+>>
+endobj
+
+4 0 obj
+<<
+/Length ${content.length + 100}
+>>
+stream
+BT
+/F1 12 Tf
+50 750 Td
+(${content.replace(/\n/g, ') Tj T* (')}) Tj
+ET
+endstream
+endobj
+
+xref
+0 5
+0000000000 65535 f 
+0000000010 00000 n 
+0000000079 00000 n 
+0000000173 00000 n 
+0000000301 00000 n 
+trailer
+<<
+/Size 5
+/Root 1 0 R
+>>
+startxref
+${400 + content.length}
+%%EOF`;
+                    blob = new Blob([pdfContent], { type: 'application/pdf' });
+                } else if (fileExtension === 'ppt') {
+                    // Create a text file for PowerPoint content
+                    blob = new Blob([content], { type: 'text/plain' });
+                } else {
+                    // Default to text file
+                    blob = new Blob([content], { type: 'text/plain' });
+                }
+
+                // Create download link
+                const url = window.URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = filename;
+                
+                // Trigger download
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                // Clean up
+                setTimeout(() => {
+                    window.URL.revokeObjectURL(url);
+                }, 100);
+
+                // Show success message
+                const fileType = filename.split('.').pop().toUpperCase();
+                const fileSize = (blob.size / 1024).toFixed(1);
+                
+                // Create success notification
+                showDownloadNotification(filename, fileType, fileSize);
+                
+            } catch (error) {
+                console.error('Download error:', error);
+                alert('❌ Файл татахад алдаа гарлаа. Дахин оролдоно уу.');
+            }
+        }
+
+        // Show download notification
+        function showDownloadNotification(filename, fileType, fileSize) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-4 rounded-lg shadow-lg z-50 max-w-sm';
+            notification.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <span class="text-2xl">📥</span>
+                    <div>
+                        <p class="font-semibold">Амжилттай татагдлаа!</p>
+                        <p class="text-sm opacity-90">${filename}</p>
+                        <p class="text-xs opacity-75">${fileType} • ${fileSize} KB</p>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-white hover:text-gray-200">
+                        ✕
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Advanced Chat Bot System with Extended Knowledge Base
+        const knowledgeBase = {
+            // Математик
+            'математик': {
+                'квадрат тэгшитгэл': 'Квадрат тэгшитгэл: ax² + bx + c = 0. Шийдэх томъёо: x = (-b ± √(b²-4ac)) / 2a',
+                'дискриминант': 'Дискриминант D = b² - 4ac. D > 0 бол 2 шийд, D = 0 бол 1 шийд, D < 0 бол бодит шийдгүй',
+                'логарифм': 'log_a(b) = c гэдэг нь a^c = b гэсэн үг. Үндсэн шинж чанар: log(xy) = log(x) + log(y)',
+                'интеграл': '∫f(x)dx нь f(x) функцийн эсрэг дериватив. Үндсэн дүрэм: ∫x^n dx = x^(n+1)/(n+1) + C'
+            },
+            
+            // Физик
+            'физик': {
+                'ньютоны хууль': '1-р хууль: Инерци, 2-р хууль: F=ma, 3-р хууль: Үйлдэл ба эсрэг үйлдэл',
+                'энерги': 'Кинетик энерги: E_k = ½mv², Потенциал энерги: E_p = mgh',
+                'цахилгаан': 'Омын хууль: V = IR, Чадал: P = VI = I²R = V²/R',
+                'долгион': 'Долгионы хурд: v = fλ, энд f - давтамж, λ - долгионы урт'
+            },
+            
+            // Хими
+            'хими': {
+                'периодын систем': 'Элементүүд атомын дугаараар эрэмбэлэгдсэн. Мөр - валент бүрхүүл, багана - валент электрон',
+                'химийн холбоо': 'Ионы холбоо (металл + металл бус), ковалент холбоо (металл бус + металл бус)',
+                'урвал': 'Химийн урвалын төрлүүд: нэгдэх, задрах, орлуулах, хос орлуулах',
+                'ph': 'pH = -log[H⁺]. pH < 7 хүчил, pH = 7 саармаг, pH > 7 суурь'
+            },
+            
+            // Программчлал
+            'программчлал': {
+                'алгоритм': 'Алгоритм бол асуудлыг шийдэх тодорхой дарааллын алхмууд. Шинж чанар: оролт, гаралт, тодорхой байдал',
+                'өгөгдлийн бүтэц': 'Array, Linked List, Stack, Queue, Tree, Graph гэх мэт өгөгдөл хадгалах арга',
+                'oop': 'Объект хандалтат программчлал: Encapsulation, Inheritance, Polymorphism, Abstraction',
+                'database': 'Өгөгдлийн сан: SQL (SELECT, INSERT, UPDATE, DELETE), NoSQL (MongoDB, Redis)',
+                'python': 'Хялбар синтакстай хэл. Хэрэглээ: AI/ML, веб хөгжүүлэлт, автоматжуулалт. Давуу тал: хурдан хөгжүүлэлт',
+                'javascript': 'Веб хөгжүүлэлтийн үндсэн хэл. Frontend (React, Vue) болон Backend (Node.js) хөгжүүлэлтэд ашиглагддаг',
+                'java': 'Платформ тусгаар хэл. Enterprise системд өргөн ашиглагддаг. JVM дээр ажилладаг',
+                'c++': 'Системийн программчлалын хэл. Хурдан ажиллагаатай. Тоглоом, OS хөгжүүлэлтэд ашиглагддаг'
+            },
+            
+            // Техник хангамж (Hardware)
+            'техник хангамж': {
+                'cpu': '🔥 Төв боловсруулах төхөөрөмж:\n• Intel: i3, i5, i7, i9 цуврал\n• AMD: Ryzen 3, 5, 7, 9 цуврал\n• Үзүүлэлт: Clock speed (GHz), Core тоо, Thread тоо\n• Cache: L1, L2, L3 түвшин\n• Архитектур: x86, ARM',
+                'gpu': '🎮 График карт:\n• NVIDIA: RTX 4090, 4080, 4070 цуврал\n• AMD: RX 7900, 7800, 7700 цуврал\n• Хэрэглээ: Тоглоом, AI тооцоолол, видео засвар\n• VRAM: 8GB, 12GB, 16GB, 24GB\n• Ray Tracing, DLSS технологи',
+                'ram': '💾 Санах ой:\n• Төрөл: DDR4, DDR5\n• Хурд: 3200MHz, 3600MHz, 4800MHz\n• Багтаамж: 8GB, 16GB, 32GB, 64GB\n• Timing: CL16, CL18, CL19\n• Dual Channel, Quad Channel',
+                'ssd': '⚡ SSD хадгалах төхөөрөмж:\n• Төрөл: SATA, NVMe M.2\n• Хурд: 500MB/s (SATA) - 7000MB/s (NVMe)\n• Багтаамж: 256GB, 512GB, 1TB, 2TB\n• Брэнд: Samsung, WD, Crucial, Kingston',
+                'hdd': '💿 HDD хадгалах төхөөрөмж:\n• Эргэлт: 5400RPM, 7200RPM\n• Багтаамж: 1TB, 2TB, 4TB, 8TB\n• Интерфейс: SATA III\n• Хэрэглээ: Том файл хадгалах, архив',
+                'motherboard': '🔌 Эх хавтан:\n• Чипсет: Intel Z790, B660 / AMD X670, B550\n• Socket: LGA1700, AM4, AM5\n• RAM слот: 2-4 ширхэг\n• Expansion: PCIe x16, M.2 слот\n• Холболт: USB, Ethernet, Audio',
+                'psu': '⚡ Тэжээлийн блок:\n• Чадал: 500W, 650W, 750W, 850W+\n• Гэрчилгээ: 80+ Bronze, Gold, Platinum\n• Modular: Non-modular, Semi, Full modular\n• Брэнд: Corsair, EVGA, Seasonic'
+            },
+            
+            // Программ хангамж (Software)
+            'программ хангамж': {
+                'операцийн систем': '🖥️ Операцийн систем:\n• Windows 11: Хэрэглэгчдэд ээлтэй, тоглоомд тохиромжтой\n• macOS: Creative ажилд тохиромжтой\n• Linux: Хөгжүүлэгчдэд зориулсан (Ubuntu, Fedora)\n• Функц: Файл удирдлага, процесс удирдлага',
+                'антивирус': '🛡️ Антивирус программ:\n• Windows Defender: Үнэгүй, суурилуулсан\n• Kaspersky: Хүчтэй хамгаалалт\n• Norton: Иж бүрэн хамгаалалт\n• Malwarebytes: Malware устгах\n• Функц: Вирус илрүүлэх, файл хамгаалах',
+                'офис программ': '📄 Офис программ:\n• Microsoft Office: Word, Excel, PowerPoint\n• Google Workspace: Docs, Sheets, Slides\n• LibreOffice: Үнэгүй альтернатив\n• Adobe Acrobat: PDF засварлах\n• Функц: Баримт бичих, хүснэгт, танилцуулга',
+                'мультимедиа': '🎬 Мультимедиа программ:\n• Adobe Creative Suite: Photoshop, Premiere, After Effects\n• DaVinci Resolve: Үнэгүй видео засвар\n• OBS Studio: Дамжуулалт, бичлэг\n• VLC Player: Видео тоглуулагч\n• Audacity: Аудио засвар',
+                'хөгжүүлэлт': '💻 Хөгжүүлэлтийн хэрэгсэл:\n• Visual Studio Code: Код засварлагч\n• IntelliJ IDEA: Java хөгжүүлэлт\n• PyCharm: Python хөгжүүлэлт\n• Git: Версийн удирдлага\n• Docker: Контейнержуулалт'
+            },
+            
+            // Нэмэлт төхөөрөмжүүд
+            'нэмэлт төхөөрөмж': {
+                'монитор': '🖥️ Монитор:\n• Хэмжээ: 24", 27", 32", 34" ultrawide\n• Нарийвчлал: 1080p, 1440p, 4K\n• Давтамж: 60Hz, 144Hz, 240Hz\n• Панел: IPS (өнгө), TN (хурд), VA (контраст)\n• Холболт: HDMI, DisplayPort, USB-C',
+                'гар': '⌨️ Гар:\n• Төрөл: Membrane, Mechanical, Optical\n• Switch: Cherry MX (Blue, Red, Brown)\n• Гэрэлтүүлэг: RGB, White LED\n• Wireless: Bluetooth, 2.4GHz\n• Брэнд: Logitech, Corsair, Razer',
+                'хулгана': '🖱️ Хулгана:\n• Сенсор: Optical, Laser\n• DPI: 800-25000+ DPI\n• Товч: 3-12+ товч\n• Wireless: Bluetooth, 2.4GHz\n• Тоглоомын хулгана: Razer, Logitech G',
+                'чанга яригч': '🔊 Чанга яригч:\n• Төрөл: 2.0, 2.1, 5.1, 7.1 систем\n• Холболт: 3.5mm, USB, Bluetooth\n• Чадал: 10W-100W+\n• Студио монитор: KRK, Yamaha\n• Гэрийн театр: Logitech, Creative',
+                'чихэвч': '🎧 Чихэвч:\n• Төрөл: Over-ear, On-ear, In-ear\n• Wireless: Bluetooth, 2.4GHz\n• Noise Cancelling: Active, Passive\n• Тоглоомын чихэвч: SteelSeries, HyperX\n• Студио: Audio-Technica, Sennheiser',
+                'веб камер': '📹 Веб камер:\n• Нарийвчлал: 720p, 1080p, 4K\n• Давтамж: 30fps, 60fps\n• Автофокус, автоматик гэрэлтүүлэг\n• Микрофон: Суурилуулсан\n• Брэнд: Logitech, Razer, Microsoft',
+                'принтер': '🖨️ Принтер:\n• Төрөл: Inkjet, Laser, 3D принтер\n• Функц: Хэвлэх, хуулах, сканнердах\n• Өнгө: Хар цагаан, өнгөт\n• Холболт: USB, WiFi, Ethernet\n• Брэнд: HP, Canon, Epson, Brother'
+            },
+            
+            // Хиймэл оюун ухаан (AI)
+            'хиймэл оюун ухаан': {
+                'машин сургалт': '🤖 Машин сургалт (Machine Learning):\n• Supervised Learning: Шошготой өгөгдлөөр сургах\n• Unsupervised Learning: Шошгогүй өгөгдлөөр сургах\n• Reinforcement Learning: Шагналын системээр сургах\n• Алгоритм: Linear Regression, Decision Tree, SVM\n• Хэрэглээ: Зураг таних, хэл орчуулах',
+                'гүн сургалт': '🧠 Гүн сургалт (Deep Learning):\n• Нейрон сүлжээ: Хиймэл нейронуудын сүлжээ\n• CNN: Зураг боловсруулалт\n• RNN/LSTM: Дараалал боловсруулалт\n• Transformer: Хэлний загвар (GPT, BERT)\n• Framework: TensorFlow, PyTorch',
+                'байгалийн хэл': '💬 Байгалийн хэл боловсруулалт (NLP):\n• Текст боловсруулалт, мэдээлэл олборлолт\n• Орчуулга: Google Translate, DeepL\n• Чат бот: ChatGPT, Claude, Bard\n• Sentiment Analysis: Сэтгэл хөдлөл таних\n• Хэрэглээ: Хайлт, автомат хариулт',
+                'компьютерийн хараа': '👁️ Компьютерийн хараа (Computer Vision):\n• Зураг таних, объект илрүүлэх\n• Нүүр таних: Face ID, аюулгүй байдал\n• Медицин: Рентген зураг шинжлэх\n• Автомашин: Өөрөө жолоодох машин\n• OpenCV, YOLO алгоритм',
+                'ai хэрэгсэл': '🛠️ AI хэрэгсэл ба платформ:\n• ChatGPT: Текст үүсгэх, асуулт хариулах\n• DALL-E, Midjourney: Зураг үүсгэх\n• GitHub Copilot: Код бичихэд туслах\n• TensorFlow, PyTorch: AI хөгжүүлэлт\n• Hugging Face: Бэлэн загварууд',
+                'ai ethics': '⚖️ AI-н ёс зүй:\n• Bias: Өрөөсгөл, шударга бус байдал\n• Privacy: Хувийн мэдээллийн хамгаалалт\n• Transparency: Ил тод байдал\n• Job displacement: Ажлын байр алдах\n• Regulation: Хууль эрх зүйн зохицуулалт',
+                'ai хөгжүүлэлт': '🔧 AI хөгжүүлэлт:\n• Python: Үндсэн хэл (pandas, numpy, scikit-learn)\n• Jupyter Notebook: Интерактив хөгжүүлэлт\n• Cloud: AWS, Google Cloud, Azure\n• GPU: NVIDIA CUDA, Tensor cores\n• MLOps: Загвар deployment, monitoring'
+            },
+            
+            // Сүлжээ ба Интернет
+            'сүлжээ': {
+                'интернет': '🌐 Интернет технологи:\n• TCP/IP: Интернетийн үндсэн протокол\n• HTTP/HTTPS: Веб хуудас дамжуулах\n• DNS: Домайн нэр шийдвэрлэх\n• CDN: Контент түгээх сүлжээ\n• ISP: Интернет үйлчилгээ үзүүлэгч',
+                'wifi': '📶 WiFi технологи:\n• Стандарт: 802.11n, 802.11ac, 802.11ax (WiFi 6)\n• Давтамж: 2.4GHz, 5GHz, 6GHz\n• Хурд: 150Mbps - 9.6Gbps\n• Аюулгүй байдал: WPA2, WPA3\n• Mesh систем: Орон даяар хамрах',
+                'ethernet': '🔌 Ethernet холболт:\n• Хурд: 100Mbps, 1Gbps, 10Gbps\n• Кабель: Cat5e, Cat6, Cat6a\n• Switch, Router, Hub\n• PoE: Цахилгаан дамжуулах\n• Давуу тал: Тогтвортой, хурдан',
+                'vpn': '🔒 VPN (Virtual Private Network):\n• Аюулгүй холболт үүсгэх\n• IP хаяг нуух, байршил өөрчлөх\n• Протокол: OpenVPN, WireGuard, IKEv2\n• Хэрэглээ: Хувийн мэдээлэл хамгаалах\n• Үйлчилгээ: NordVPN, ExpressVPN'
+            },
+            
+            // Ерөнхий мэдлэг
+            'түүх': {
+                'монголын эзэнт гүрэн': 'Чингис хаан 1206 онд байгуулсан. Дэлхийн хамгийн том газар нутагтай эзэнт гүрэн байсан',
+                'дэлхийн дайн': '1-р дэлхийн дайн (1914-1918), 2-р дэлхийн дайн (1939-1945)',
+                'монгол улс': '1911 онд тусгаар тогтнол, 1921 онд ардын хувьсгал, 1990 онд ардчилсан хувьсгал'
+            },
+            
+            'газарзүй': {
+                'уур амьсгал': 'Халуун орны, дунд зэргийн, хүйтэн орны бүс. Монгол орон эх газрын уур амьсгалтай',
+                'геологи': 'Дэлхийн бүтэц: бөөм, мантия, цөм. Хавтангийн хөдөлгөөн газар хөдлөлт үүсгэдэг'
+            }
+        };
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim().toLowerCase();
+            
+            if (!message) return;
+            
+            // Add user message
+            addMessage(input.value.trim(), 'user');
+            input.value = '';
+            
+            // Show typing indicator
+            showTypingIndicator();
+            
+            // Process message and generate response
+            setTimeout(() => {
+                hideTypingIndicator();
+                const response = generateResponse(message);
+                addMessage(response, 'bot');
+            }, 1500);
+        }
+
+        function generateResponse(message) {
+            // Normalize message
+            const normalizedMessage = message.toLowerCase();
+            
+            // Check for specific topics and keywords
+            for (const [category, topics] of Object.entries(knowledgeBase)) {
+                for (const [keyword, answer] of Object.entries(topics)) {
+                    if (normalizedMessage.includes(keyword) || normalizedMessage.includes(category)) {
+                        return `📚 ${keyword.toUpperCase()} талаар:\n\n${answer}\n\n❓ Илүү дэлгэрэнгүй мэдээлэл хэрэгтэй бол асууна уу!`;
+                    }
+                }
+            }
+            
+            // Advanced pattern matching for complex questions
+            if (normalizedMessage.includes('яаж') || normalizedMessage.includes('хэрхэн')) {
+                if (normalizedMessage.includes('программ') || normalizedMessage.includes('код')) {
+                    return `💻 Программчлалын талаар:\n\n1. Хэл сонгох (Python, JavaScript, Java гэх мэт)\n2. Алгоритм боловсруулах\n3. Код бичих\n4. Тест хийх\n5. Debug хийх\n\n🎯 Ямар хэл дээр суралцмаар байна?`;
+                }
+                if (normalizedMessage.includes('математик') || normalizedMessage.includes('бодлого')) {
+                    return `🔢 Математикийн бодлого шийдэх арга:\n\n1. Асуудлыг ойлгох\n2. Өгөгдөл, олох зүйлийг тодорхойлох\n3. Томъёо, аргыг сонгох\n4. Тооцоолох\n5. Хариуг шалгах\n\n📝 Ямар төрлийн бодлого шийдэх вэ?`;
+                }
+            }
+            
+            // Handle comparison questions
+            if (normalizedMessage.includes('ялгаа') || normalizedMessage.includes('vs') || normalizedMessage.includes('харьцуулах')) {
+                if (normalizedMessage.includes('python') && normalizedMessage.includes('java')) {
+                    return `🐍 Python vs ☕ Java:\n\nPython:\n✅ Хялбар синтакс\n✅ Хурдан хөгжүүлэлт\n❌ Удаан ажиллагаа\n\nJava:\n✅ Хурдан ажиллагаа\n✅ Том системд тохиромжтой\n❌ Нарийн синтакс\n\n🎯 Ямар зорилгоор ашиглах вэ?`;
+                }
+            }
+            
+            // Handle definition requests
+            if (normalizedMessage.includes('юу вэ') || normalizedMessage.includes('тайлбар') || normalizedMessage.includes('define')) {
+                if (normalizedMessage.includes('ai') || normalizedMessage.includes('хиймэл оюун')) {
+                    return `🤖 Хиймэл оюун ухаан (AI):\n\nКомпьютерт хүний оюун ухааны чадварыг олгох технологи.\n\n📊 Төрлүүд:\n• Машин сургалт (Machine Learning)\n• Гүн сургалт (Deep Learning)\n• Байгалийн хэл боловсруулалт (NLP)\n• Компьютерийн хараа (Computer Vision)\n\n🚀 Хэрэглээ: Чат бот, зураг таних, орчуулга гэх мэт`;
+                }
+                if (normalizedMessage.includes('gpu') || normalizedMessage.includes('график карт')) {
+                    return `🎮 График карт (GPU):\n\nЗураг, видео боловсруулах, AI тооцоолол хийх төхөөрөмж.\n\n🏭 Үйлдвэрлэгчид:\n• NVIDIA: RTX серия, GeForce\n• AMD: Radeon серия\n\n💡 Хэрэглээ: Тоглоом, видео засвар, AI/ML, криптовалют`;
+                }
+                if (normalizedMessage.includes('ssd') || normalizedMessage.includes('хадгалах')) {
+                    return `⚡ SSD (Solid State Drive):\n\nХурдан хадгалах төхөөрөмж, хөдөлгөөнт хэсэггүй.\n\n📊 Төрлүүд:\n• SATA SSD: 500MB/s хурд\n• NVMe M.2: 3000-7000MB/s хурд\n\n✅ Давуу тал: Хурдан, чимээгүй, бат бөх`;
+                }
+            }
+            
+            // Handle calculation requests
+            if (normalizedMessage.includes('тооцоолох') || normalizedMessage.includes('бодох')) {
+                return `🧮 Тооцоолол хийх:\n\n📐 Математик: квадрат тэгшитгэл, интеграл, дериватив\n⚡ Физик: хүч, энерги, цахилгаан\n🧪 Хими: молийн масс, концентраци\n💻 IT: алгоритмын нарийн төвөгтэй байдал\n\n❓ Ямар тооцоолол хийх вэ? Жишээ өгнө үү.`;
+            }
+            
+            // Default responses based on detected topics
+            if (normalizedMessage.includes('математик') || normalizedMessage.includes('math')) {
+                return `🔢 Математикийн талаар асууж болно:\n\n📊 Алгебр: тэгшитгэл, функц\n📐 Геометр: талбай, эзлэхүүн\n📈 Анализ: дериватив, интеграл\n📉 Статистик: магадлал, дундаж\n\n❓ Ямар сэдвээр асуумаар байна?`;
+            }
+            
+            if (normalizedMessage.includes('программчлал') || normalizedMessage.includes('programming')) {
+                return `💻 Программчлалын талаар:\n\n🐍 Python: хялбар, AI/ML\n☕ Java: том систем, enterprise\n🌐 JavaScript: веб хөгжүүлэлт\n⚡ C++: системийн программчлал\n📱 Swift/Kotlin: мобайл апп\n\n🎯 Ямар хэл эсвэл технологийн талаар асуух вэ?`;
+            }
+            
+            if (normalizedMessage.includes('техник хангамж') || normalizedMessage.includes('hardware') || normalizedMessage.includes('компьютер')) {
+                return `🖥️ Техник хангамжийн талаар:\n\n🔥 CPU: Intel, AMD процессор\n🎮 GPU: NVIDIA, AMD график карт\n💾 RAM: DDR4, DDR5 санах ой\n⚡ SSD/HDD: хадгалах төхөөрөмж\n🔌 Motherboard: эх хавтан\n⚡ PSU: тэжээлийн блок\n\n❓ Аль нэг бүрэлдэхүүн хэсгийн талаар асуух уу?`;
+            }
+            
+            if (normalizedMessage.includes('программ хангамж') || normalizedMessage.includes('software')) {
+                return `💿 Программ хангамжийн талаар:\n\n🖥️ Операцийн систем: Windows, macOS, Linux\n🛡️ Антивирус: хамгаалалтын программ\n📄 Офис: Word, Excel, PowerPoint\n🎬 Мультимедиа: Photoshop, Premiere\n💻 Хөгжүүлэлт: VS Code, Git\n\n❓ Ямар төрлийн программын талаар мэдэх вэ?`;
+            }
+            
+            if (normalizedMessage.includes('нэмэлт төхөөрөмж') || normalizedMessage.includes('peripheral')) {
+                return `🖱️ Нэмэлт төхөөрөмжийн талаар:\n\n🖥️ Монитор: 4K, 144Hz, ultrawide\n⌨️ Гар: механик, мембран\n🖱️ Хулгана: тоглоомын, офисын\n🔊 Чанга яригч: 2.1, 5.1 систем\n🎧 Чихэвч: студио, тоглоомын\n📹 Веб камер: 1080p, 4K\n🖨️ Принтер: inkjet, laser\n\n❓ Аль төхөөрөмжийн талаар асуух вэ?`;
+            }
+            
+            if (normalizedMessage.includes('хиймэл оюун') || normalizedMessage.includes('ai') || normalizedMessage.includes('машин сургалт')) {
+                return `🤖 Хиймэл оюун ухааны талаар:\n\n🧠 Машин сургалт: алгоритм сургах\n🔥 Гүн сургалт: нейрон сүлжээ\n💬 NLP: хэл боловсруулалт\n👁️ Computer Vision: зураг таних\n🛠️ AI хэрэгсэл: ChatGPT, DALL-E\n⚖️ AI Ethics: ёс зүйн асуудал\n🔧 AI хөгжүүлэлт: Python, TensorFlow\n\n❓ AI-н аль салбарын талаар асуух вэ?`;
+            }
+            
+            if (normalizedMessage.includes('сүлжээ') || normalizedMessage.includes('интернет') || normalizedMessage.includes('wifi')) {
+                return `🌐 Сүлжээ технологийн талаар:\n\n🌍 Интернет: TCP/IP, HTTP/HTTPS\n📶 WiFi: 802.11ax, WiFi 6\n🔌 Ethernet: 1Gbps, 10Gbps\n🔒 VPN: аюулгүй холболт\n🛡️ Firewall: хамгаалалт\n📡 Router: сүлжээ удирдлага\n\n❓ Ямар сүлжээний технологийн талаар асуух вэ?`;
+            }
+            
+            // Greeting responses
+            if (normalizedMessage.includes('сайн') || normalizedMessage.includes('hello') || normalizedMessage.includes('hi')) {
+                return `👋 Сайн байна уу! Би танд дараах чиглэлээр тусалж чадна:\n\n📚 Ерөнхий боловсрол:\n• Математик, Физик, Хими\n• Биологи, Газарзүй, Түүх\n\n💻 Мэдээллийн технологи:\n• Программчлал\n• Өгөгдлийн сан\n• Хиймэл оюун ухаан\n• Компьютерийн систем\n\n❓ Юугаар тусалж өгөх вэ?`;
+            }
+            
+            // Fallback response
+            return `🤔 Уучлаарай, энэ асуултыг ойлгосонгүй. Дараах сэдвүүдээр асууж болно:\n\n📚 Хичээлүүд: математик, физик, хими, биологи\n💻 Технологи: программчлал, AI, өгөгдлийн сан\n🌍 Ерөнхий: түүх, газарзүй\n\n💡 Жишээ: "Квадрат тэгшитгэл яаж бодох вэ?" эсвэл "Python хэл юу вэ?"`;
+        }
+
+        function showTypingIndicator() {
+            const chatMessages = document.getElementById('chat-messages');
+            const typingDiv = document.createElement('div');
+            typingDiv.id = 'typing-indicator';
+            typingDiv.className = 'flex items-start space-x-3 chat-message';
+            typingDiv.innerHTML = `
+                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                    <span class="text-sm">🤖</span>
+                </div>
+                <div class="bg-blue-50 rounded-lg p-3">
+                    <div class="flex space-x-1">
+                        <div class="w-2 h-2 bg-gray-400 rounded-full typing-indicator"></div>
+                        <div class="w-2 h-2 bg-gray-400 rounded-full typing-indicator" style="animation-delay: 0.2s;"></div>
+                        <div class="w-2 h-2 bg-gray-400 rounded-full typing-indicator" style="animation-delay: 0.4s;"></div>
+                    </div>
+                </div>
+            `;
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            const typingIndicator = document.getElementById('typing-indicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        function addMessage(message, sender) {
+            const chatMessages = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'flex items-start space-x-3 chat-message';
+            
+            if (sender === 'user') {
+                messageDiv.innerHTML = `
+                    <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center ml-auto">
+                        <span class="text-sm">👤</span>
+                    </div>
+                    <div class="bg-gray-100 rounded-lg p-3 max-w-xs">
+                        <p class="text-sm text-gray-800">${message}</p>
+                    </div>
+                `;
+                messageDiv.classList.add('flex-row-reverse');
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                        <span class="text-sm">🤖</span>
+                    </div>
+                    <div class="bg-blue-50 rounded-lg p-3 max-w-xs">
+                        <p class="text-sm text-gray-800">${message}</p>
+                    </div>
+                `;
+            }
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // File input handlers
+        document.getElementById('homework-file').addEventListener('change', function(e) {
+            if (e.target.files.length > 0) {
+                const fileName = e.target.files[0].name;
+                e.target.parentElement.innerHTML = `
+                    <span class="text-3xl block mb-2">✅</span>
+                    <p class="text-green-600 font-medium">${fileName} сонгогдлоо</p>
+                `;
+            }
+        });
+
+        document.getElementById('lesson-file').addEventListener('change', function(e) {
+            if (e.target.files.length > 0) {
+                const fileName = e.target.files[0].name;
+                e.target.parentElement.innerHTML = `
+                    <span class="text-3xl block mb-2">✅</span>
+                    <p class="text-green-600 font-medium">${fileName} сонгогдлоо</p>
+                `;
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97085eae71b1fb6f',t:'MTc1NTQyNTMwMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
